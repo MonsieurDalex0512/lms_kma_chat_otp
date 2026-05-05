@@ -5,6 +5,7 @@ from app.auth.dependencies import get_current_active_user
 from app.database import get_db
 from app.models.user import User
 from app.models.enums import UserRole
+from app.models.report import ReportStatus
 from app.schemas.report import ReportCreate, ReportUpdate, ReportResponse, ReportStats
 from app.services import report_service
 
@@ -49,7 +50,7 @@ def get_my_reports(
 
 @router.get("/all", response_model=List[ReportResponse])
 def get_all_reports(
-    status: Optional[str] = None,
+    status: Optional[ReportStatus] = None,
     skip: int = 0,
     limit: int = 100,
     current_user: User = Depends(get_current_active_user),

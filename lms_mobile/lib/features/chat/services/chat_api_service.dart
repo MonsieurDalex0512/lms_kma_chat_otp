@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import '../../../core/api_client.dart';
 import '../models/chat_models.dart';
 
@@ -19,7 +20,7 @@ class ChatApiService {
       );
       return ChatGroup.fromJson(response.data);
     } catch (e) {
-      print('Error creating chat group: $e');
+      debugPrint('Error creating chat group: $e');
       rethrow;
     }
   }
@@ -30,7 +31,7 @@ class ChatApiService {
       final List<dynamic> data = response.data;
       return data.map((json) => ChatGroup.fromJson(json)).toList();
     } catch (e) {
-      print('Error getting chat groups: $e');
+      debugPrint('Error getting chat groups: $e');
       rethrow;
     }
   }
@@ -41,7 +42,7 @@ class ChatApiService {
       final List<dynamic> data = response.data;
       return data.map((json) => ChatMessage.fromJson(json)).toList();
     } catch (e) {
-      print('Error getting messages: $e');
+      debugPrint('Error getting messages: $e');
       rethrow;
     }
   }
@@ -52,7 +53,7 @@ class ChatApiService {
       final List<dynamic> data = response.data;
       return data.map((json) => ChatGroupMember.fromJson(json)).toList();
     } catch (e) {
-      print('Error getting members: $e');
+      debugPrint('Error getting members: $e');
       rethrow;
     }
   }
@@ -64,7 +65,7 @@ class ChatApiService {
         data: {'user_ids': userIds},
       );
     } catch (e) {
-      print('Error adding members: $e');
+      debugPrint('Error adding members: $e');
       rethrow;
     }
   }
@@ -73,7 +74,7 @@ class ChatApiService {
     try {
       await _apiClient.client.delete('/chat/groups/$groupId/members/$userId');
     } catch (e) {
-      print('Error removing member: $e');
+      debugPrint('Error removing member: $e');
       rethrow;
     }
   }

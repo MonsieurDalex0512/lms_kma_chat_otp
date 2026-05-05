@@ -57,7 +57,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Thông báo từ trường'),
-        backgroundColor: Colors.indigo,
       ),
       body: Stack(
         children: [

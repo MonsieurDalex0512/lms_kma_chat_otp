@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
 import '../../core/api_client.dart';
+import '../../design_system/lms_tokens.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
@@ -76,7 +77,6 @@ class _SearchScreenState extends State<SearchScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[100],
       appBar: AppBar(
         title: const Text('Tìm kiếm'),
         elevation: 0,
@@ -92,7 +92,7 @@ class _SearchScreenState extends State<SearchScreen> {
               onChanged: _onSearchChanged,
               decoration: InputDecoration(
                 hintText: 'Tìm học phần, giảng viên, lớp học...',
-                prefixIcon: const Icon(Icons.search, color: Colors.blue),
+                prefixIcon: const Icon(Icons.search, color: LMSColors.primary),
                 suffixIcon: _searchController.text.isNotEmpty
                     ? IconButton(
                         icon: const Icon(Icons.clear),
@@ -179,9 +179,9 @@ class _SearchScreenState extends State<SearchScreen> {
         }
       },
       selectedColor: Colors.blue.shade100,
-      checkmarkColor: Colors.blue,
+      checkmarkColor: LMSColors.primary,
       labelStyle: TextStyle(
-        color: isSelected ? Colors.blue.shade900 : Colors.grey.shade700,
+        color: isSelected ? LMSColors.primary : Colors.grey.shade700,
         fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
       ),
     );
@@ -206,7 +206,7 @@ class _SearchScreenState extends State<SearchScreen> {
             child: Text(
               '$count',
               style: TextStyle(
-                color: Colors.blue.shade900,
+                color: LMSColors.primary,
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
               ),
@@ -227,7 +227,7 @@ class _SearchScreenState extends State<SearchScreen> {
             color: Colors.blue.shade50,
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Icon(Icons.book, color: Colors.blue.shade700),
+          child: const Icon(Icons.book, color: LMSColors.primary),
         ),
         title: Text(
           course['name'] ?? '',

@@ -3,7 +3,8 @@ from sqlalchemy.orm import Session
 from typing import List
 
 from app.database import get_db
-from app.models.user import User, UserRole
+from app.models.user import User
+from app.models.enums import UserRole
 from app.auth.dependencies import get_current_user, get_current_active_user
 from app.services.tuition_service import tuition_service
 from app.schemas.tuition import TuitionResponse, TuitionUpdate, TuitionSettings

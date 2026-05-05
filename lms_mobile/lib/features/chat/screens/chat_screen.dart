@@ -5,6 +5,7 @@ import 'package:jwt_decoder/jwt_decoder.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../chat_provider.dart';
 import '../models/chat_models.dart';
+import '../../../design_system/lms_tokens.dart';
 
 class ChatScreen extends StatefulWidget {
   final ChatGroup group;
@@ -22,12 +23,6 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
   int? _currentUserId;
   int _previousMessageCount = 0;
   
-  static const _primaryGradient = LinearGradient(
-    colors: [Color(0xFF667eea), Color(0xFF764ba2)],
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-  );
-
   @override
   void initState() {
     super.initState();
@@ -148,9 +143,7 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
                         width: 45,
                         height: 45,
                         decoration: BoxDecoration(
-                          gradient: isLecturer 
-                            ? const LinearGradient(colors: [Color(0xFF667eea), Color(0xFF764ba2)])
-                            : const LinearGradient(colors: [Color(0xFF11998e), Color(0xFF38ef7d)]),
+                          color: isLecturer ? LMSColors.primary : LMSColors.success,
                           shape: BoxShape.circle,
                         ),
                         child: Center(
@@ -226,7 +219,7 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: avatarColor.withOpacity(0.3),
+                    color: avatarColor.withValues(alpha: 0.3),
                     blurRadius: 8,
                     offset: const Offset(0, 2),
                   ),
@@ -249,8 +242,7 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               decoration: BoxDecoration(
-                gradient: isMe ? _primaryGradient : null,
-                color: isMe ? null : Colors.white,
+                color: isMe ? LMSColors.primary : Colors.white,
                 borderRadius: BorderRadius.only(
                   topLeft: const Radius.circular(20),
                   topRight: const Radius.circular(20),
@@ -259,7 +251,7 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: (isMe ? const Color(0xFF667eea) : Colors.black).withOpacity(0.1),
+                    color: (isMe ? LMSColors.primary : Colors.black).withValues(alpha: 0.1),
                     blurRadius: 8,
                     offset: const Offset(0, 2),
                   ),
@@ -358,22 +350,19 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
     _previousMessageCount = messages.length;
 
     return Scaffold(
-      backgroundColor: Colors.grey[100],
+      backgroundColor: LMSColors.background,
       appBar: AppBar(
         elevation: 0,
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(gradient: _primaryGradient),
-        ),
         title: Row(
           children: [
             Container(
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.2),
+                color: const Color(0xFFEFF6FF),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.group, color: Colors.white, size: 22),
+              child: const Icon(Icons.group, color: LMSColors.primary, size: 22),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -403,7 +392,7 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
                         '${widget.group.memberCount} thành viên',
                         style: TextStyle(
                           fontSize: 12,
-                          color: Colors.white.withOpacity(0.9),
+                          color: LMSColors.textSecondary,
                         ),
                       ),
                     ],
@@ -413,12 +402,11 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
             ),
           ],
         ),
-        foregroundColor: Colors.white,
         actions: [
           Container(
             margin: const EdgeInsets.only(right: 8),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.2),
+              color: const Color(0xFFEFF6FF),
               shape: BoxShape.circle,
             ),
             child: IconButton(
@@ -436,7 +424,7 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      gradient: _primaryGradient,
+                      color: LMSColors.primary,
                       shape: BoxShape.circle,
                     ),
                     child: const CircularProgressIndicator(
@@ -463,13 +451,13 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
                               Container(
                                 padding: const EdgeInsets.all(24),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFF667eea).withOpacity(0.1),
+                                  color: const Color(0xFFEFF6FF),
                                   shape: BoxShape.circle,
                                 ),
                                 child: const Icon(
                                   Icons.chat_bubble_outline,
                                   size: 48,
-                                  color: Color(0xFF667eea),
+                                  color: LMSColors.primary,
                                 ),
                               ),
                               const SizedBox(height: 24),
@@ -519,7 +507,7 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
                     color: Colors.white,
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
+                        color: Colors.black.withValues(alpha: 0.05),
                         blurRadius: 10,
                         offset: const Offset(0, -2),
                       ),
@@ -555,15 +543,8 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
                         const SizedBox(width: 8),
                         Container(
                           decoration: const BoxDecoration(
-                            gradient: _primaryGradient,
+                            color: LMSColors.primary,
                             shape: BoxShape.circle,
-                            boxShadow: [
-                              BoxShadow(
-                                color: Color(0x40667eea),
-                                blurRadius: 8,
-                                offset: Offset(0, 2),
-                              ),
-                            ],
                           ),
                           child: Material(
                             color: Colors.transparent,

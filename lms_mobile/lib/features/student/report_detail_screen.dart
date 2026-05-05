@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'student_provider.dart';
+import '../../design_system/lms_tokens.dart';
 
 class ReportDetailScreen extends StatefulWidget {
   final int reportId;
@@ -35,7 +36,6 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Chi tiết yêu cầu'),
-        backgroundColor: Colors.indigo,
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
@@ -87,7 +87,7 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
     }
 
     return Card(
-      color: color.withOpacity(0.1),
+      color: color.withValues(alpha: 0.1),
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Row(
@@ -111,6 +111,7 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
 
   Widget _buildInfoCard() {
     return Card(
+      elevation: 0,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -154,6 +155,7 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
 
   Widget _buildDescriptionCard() {
     return Card(
+      elevation: 0,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -170,7 +172,8 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
 
   Widget _buildResponseCard() {
     return Card(
-      color: Colors.blue.shade50,
+      elevation: 0,
+      color: const Color(0xFFEFF6FF),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -178,9 +181,9 @@ class _ReportDetailScreenState extends State<ReportDetailScreen> {
           children: [
             Row(
               children: [
-                Icon(Icons.reply, color: Colors.blue),
+                const Icon(Icons.reply, color: LMSColors.primary),
                 SizedBox(width: 8),
-                Text('Phản hồi từ Ban giám hiệu', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.blue.shade900)),
+                const Text('Phản hồi từ Ban giám hiệu', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: LMSColors.primary)),
               ],
             ),
             Divider(height: 24),

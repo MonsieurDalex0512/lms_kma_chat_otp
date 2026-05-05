@@ -4,6 +4,7 @@ import '../chat_provider.dart';
 import 'create_chat_group_screen.dart';
 import 'chat_screen.dart';
 import '../../auth/auth_provider.dart';
+import '../../../design_system/lms_tokens.dart';
 
 class ChatGroupsScreen extends StatefulWidget {
   const ChatGroupsScreen({super.key});
@@ -31,8 +32,6 @@ class _ChatGroupsScreenState extends State<ChatGroupsScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Nhóm Chat'),
-        backgroundColor: Colors.blue,
-        foregroundColor: Colors.white,
       ),
       body: chatProvider.isLoading
           ? const Center(child: CircularProgressIndicator())
@@ -86,7 +85,7 @@ class _ChatGroupsScreenState extends State<ChatGroupsScreen> {
                             margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                             child: ListTile(
                               leading: CircleAvatar(
-                                backgroundColor: Colors.blue,
+                                backgroundColor: LMSColors.primary,
                                 child: const Icon(Icons.group, color: Colors.white),
                               ),
                               title: Text(
@@ -118,7 +117,7 @@ class _ChatGroupsScreenState extends State<ChatGroupsScreen> {
                   ),
                 );
               },
-              backgroundColor: Colors.blue,
+              backgroundColor: LMSColors.primary,
               child: const Icon(Icons.add, color: Colors.white),
             )
           : null,

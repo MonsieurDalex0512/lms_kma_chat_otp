@@ -1,12 +1,9 @@
 import 'dart:convert';
-import 'dart:typed_data';
 import 'package:encrypt/encrypt.dart' as encrypt;
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter/foundation.dart';
 import 'package:crypto/crypto.dart';
 
 class EncryptionService {
-  final _storage = const FlutterSecureStorage();
-  
   encrypt.Key _generateKeyFromGroupId(int groupId) {
     final keyString = 'chat_group_$groupId';
     final bytes = utf8.encode(keyString);
@@ -29,7 +26,7 @@ class EncryptionService {
       
       return base64Encode(utf8.encode(json.encode(combined)));
     } catch (e) {
-      print('Encryption error: $e');
+      debugPrint('Encryption error: $e');
       rethrow;
     }
   }
@@ -49,7 +46,7 @@ class EncryptionService {
       
       return decrypted;
     } catch (e) {
-      print('Decryption error: $e');
+      debugPrint('Decryption error: $e');
       return '[Không thể giải mã tin nhắn]';
     }
   }

@@ -102,7 +102,7 @@ const DeanGrades: React.FC = () => {
                 <div className="flex items-center gap-2 justify-center">
                     <input
                         type="number" step="0.1" min="0" max="10"
-                        className="w-16 border border-purple-300 p-1 rounded-md focus:ring-2 focus:ring-purple-500/20 outline-none text-center"
+                        className="w-16 border border-blue-300 p-1 rounded-md focus:ring-2 focus:ring-blue-500/20 outline-none text-center"
                         value={editingGrade.score}
                         onChange={e => setEditingGrade({ ...editingGrade, score: parseFloat(e.target.value) })}
                         autoFocus
@@ -111,7 +111,7 @@ const DeanGrades: React.FC = () => {
                             if (e.key === 'Escape') setEditingGrade(null);
                         }}
                     />
-                    <button onClick={handleSaveGrade} className="text-green-600 hover:bg-green-50 p-1 rounded"><Save size={16} /></button>
+                    <button onClick={handleSaveGrade} className="text-blue-600 hover:bg-blue-50 p-1 rounded"><Save size={16} /></button>
                     <button onClick={() => setEditingGrade(null)} className="text-red-500 hover:bg-red-50 p-1 rounded"><X size={16} /></button>
                 </div>
             );
@@ -120,12 +120,12 @@ const DeanGrades: React.FC = () => {
         if (grade) {
             return (
                 <div className="flex items-center justify-center gap-2 group">
-                    <span className={`px-2.5 py-1 rounded-md font-bold text-sm ${grade.score >= 5 ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'}`}>
+                    <span className={`px-2.5 py-1 rounded-md font-bold text-sm ${grade.score >= 5 ? 'bg-blue-50 text-blue-700' : 'bg-red-50 text-red-700'}`}>
                         {grade.score}
                     </span>
                     <button
                         onClick={() => startEdit(student, type)}
-                        className="opacity-0 group-hover:opacity-100 text-gray-400 hover:text-purple-600 transition-opacity"
+                        className="opacity-0 group-hover:opacity-100 text-gray-400 hover:text-blue-600 transition-opacity"
                     >
                         <Edit2 size={14} />
                     </button>
@@ -137,7 +137,7 @@ const DeanGrades: React.FC = () => {
             <div className="text-center">
                 <button
                     onClick={() => startEdit(student, type)}
-                    className="text-xs text-gray-400 hover:text-purple-600 hover:bg-purple-50 px-2 py-1 rounded border border-dashed border-gray-300 hover:border-purple-300 transition-all"
+                    className="text-xs text-gray-400 hover:text-blue-600 hover:bg-blue-50 px-2 py-1 rounded border border-dashed border-gray-300 hover:border-blue-300 transition-all"
                 >
                     + Nhập điểm
                 </button>
@@ -156,7 +156,7 @@ const DeanGrades: React.FC = () => {
                 <div className="max-w-md">
                     <label className="block text-sm font-semibold text-gray-700 mb-2">Chọn Lớp Học</label>
                     <select
-                        className="w-full border border-gray-200 p-3 rounded-xl focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 outline-none transition-all cursor-pointer"
+                        className="w-full border border-gray-200 p-3 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all cursor-pointer"
                         onChange={e => setSelectedClass(parseInt(e.target.value))}
                         value={selectedClass || ''}
                     >
@@ -178,7 +178,7 @@ const DeanGrades: React.FC = () => {
                     </div>
                     {loading ? (
                         <div className="flex justify-center p-12">
-                            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600"></div>
+                            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
                         </div>
                     ) : (
                         <table className="w-full text-left text-sm text-gray-600">
@@ -202,7 +202,7 @@ const DeanGrades: React.FC = () => {
                                     }
 
                                     return (
-                                        <tr key={student.student_id} className="hover:bg-purple-50/30 transition-colors">
+                                        <tr key={student.student_id} className="hover:bg-blue-50/30 transition-colors">
                                             <td className="px-6 py-4 text-gray-400">{index + 1}</td>
                                             <td className="px-6 py-4 font-medium text-gray-900">{student.student_code}</td>
                                             <td className="px-6 py-4">{student.full_name}</td>

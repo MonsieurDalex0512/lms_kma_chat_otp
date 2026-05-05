@@ -1,14 +1,15 @@
 from pydantic import BaseModel
 from typing import Optional
 from datetime import datetime
+from app.models.report import ReportType, ReportStatus
 
 class ReportCreate(BaseModel):
     title: str
     description: str
-    report_type: str
+    report_type: ReportType
 
 class ReportUpdate(BaseModel):
-    status: Optional[str] = None
+    status: Optional[ReportStatus] = None
     dean_response: Optional[str] = None
 
 class ReportResponse(BaseModel):
@@ -18,8 +19,8 @@ class ReportResponse(BaseModel):
     student_name: str
     title: str
     description: str
-    report_type: str
-    status: str
+    report_type: ReportType
+    status: ReportStatus
     dean_response: Optional[str] = None
     created_at: datetime
     updated_at: datetime

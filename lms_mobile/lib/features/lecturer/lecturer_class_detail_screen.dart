@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/api_client.dart';
+import '../../design_system/lms_tokens.dart';
 
 class LecturerClassDetailScreen extends StatefulWidget {
   final int classId;
@@ -33,11 +34,13 @@ class _LecturerClassDetailScreenState extends State<LecturerClassDetailScreen> {
       final response = await _apiClient.client.get(
         '/lecturers/classes/${widget.classId}/students',
       );
+      if (!mounted) return;
       setState(() {
         _students = response.data;
         _isLoading = false;
       });
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _error = 'Failed to load students';
         _isLoading = false;
@@ -60,11 +63,13 @@ class _LecturerClassDetailScreenState extends State<LecturerClassDetailScreen> {
           'weight': gradeType == 'midterm' ? 0.3 : 0.7,
         },
       );
+      if (!mounted) return;
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(const SnackBar(content: Text('Cập nhật điểm thành công')));
       _fetchStudents();
     } catch (e) {
+      if (!mounted) return;
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(const SnackBar(content: Text('Lỗi cập nhật điểm')));
@@ -91,10 +96,7 @@ class _LecturerClassDetailScreenState extends State<LecturerClassDetailScreen> {
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
               ),
-              decoration: const InputDecoration(
-                labelText: 'Điểm Giữa kỳ (0-10)',
-                border: OutlineInputBorder(),
-              ),
+              decoration: const InputDecoration(labelText: 'Điểm Giữa kỳ (0-10)'),
             ),
             const SizedBox(height: 16),
             TextField(
@@ -102,10 +104,7 @@ class _LecturerClassDetailScreenState extends State<LecturerClassDetailScreen> {
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
               ),
-              decoration: const InputDecoration(
-                labelText: 'Điểm Cuối kỳ (0-10)',
-                border: OutlineInputBorder(),
-              ),
+              decoration: const InputDecoration(labelText: 'Điểm Cuối kỳ (0-10)'),
             ),
           ],
         ),
@@ -156,9 +155,14 @@ class _LecturerClassDetailScreenState extends State<LecturerClassDetailScreen> {
                 final final_ = student['final_grade'];
 
                 return Card(
+                  elevation: 0,
                   margin: const EdgeInsets.symmetric(
                     vertical: 4,
                     horizontal: 8,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    side: const BorderSide(color: LMSColors.border),
                   ),
                   child: ListTile(
                     leading: CircleAvatar(

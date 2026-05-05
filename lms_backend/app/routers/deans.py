@@ -305,7 +305,10 @@ def update_student(
 ):
     check_dean_role(current_user)
     check_dean_role(current_user)
-    user = dean_service.update_student(db, user_id, user_in)
+    try:
+        user = dean_service.update_student(db, user_id, user_in)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
     if not user:
          raise HTTPException(status_code=404, detail="Student not found")
     

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../design_system/lms_tokens.dart';
 
 class GradeConversionTableScreen extends StatelessWidget {
   const GradeConversionTableScreen({super.key});
@@ -84,16 +85,15 @@ class GradeConversionTableScreen extends StatelessWidget {
           children: [
             // Header
             Card(
-              elevation: 2,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+                side: const BorderSide(color: LMSColors.border),
+              ),
               child: Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [Colors.purple.shade700, Colors.purple.shade400],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: LMSColors.surface,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
@@ -101,17 +101,17 @@ class GradeConversionTableScreen extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.2),
+                        color: const Color(0xFFEFF6FF),
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.table_chart, color: Colors.white, size: 32),
+                      child: const Icon(Icons.table_chart, color: LMSColors.primary, size: 32),
                     ),
                     const SizedBox(width: 16),
                     const Expanded(
                       child: Text(
                         'Bảng quy đổi điểm',
                         style: TextStyle(
-                          color: Colors.white,
+                          color: LMSColors.textPrimary,
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
                         ),
@@ -125,8 +125,11 @@ class GradeConversionTableScreen extends StatelessWidget {
 
             // Table
             Card(
-              elevation: 2,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+                side: const BorderSide(color: LMSColors.border),
+              ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(12),
                 child: Column(
@@ -135,7 +138,7 @@ class GradeConversionTableScreen extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
                       decoration: BoxDecoration(
-                        color: Colors.grey.shade800,
+                        color: LMSColors.textPrimary,
                       ),
                       child: Row(
                         children: [
@@ -203,21 +206,24 @@ class GradeConversionTableScreen extends StatelessWidget {
 
             // Info Card
             Card(
-              elevation: 1,
-              color: Colors.blue.shade50,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              elevation: 0,
+              color: const Color(0xFFEFF6FF),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+                side: const BorderSide(color: LMSColors.border),
+              ),
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(Icons.info_outline, color: Colors.blue.shade700, size: 20),
+                    const Icon(Icons.info_outline, color: LMSColors.primary, size: 20),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
                         'GPA được tính bằng công thức: GPA = Σ(điểm_thang_4 × số_tín_chỉ) / Σ(số_tín_chỉ)',
                         style: TextStyle(
-                          color: Colors.blue.shade900,
+                          color: LMSColors.textPrimary,
                           fontSize: 13,
                         ),
                       ),
@@ -237,7 +243,7 @@ class GradeConversionTableScreen extends StatelessWidget {
     
     return Container(
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         border: Border(
           bottom: BorderSide(color: Colors.grey.shade200, width: 1),
         ),

@@ -6,7 +6,8 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'student_provider.dart';
 
 class TimetableScreen extends StatefulWidget {
-  const TimetableScreen({super.key});
+  const TimetableScreen({super.key, this.embedded = false});
+  final bool embedded;
 
   @override
   State<TimetableScreen> createState() => _TimetableScreenState();
@@ -73,7 +74,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
               try {
                 date = DateTime.parse(dateStr);
               } catch (e) {
-                print('Cannot parse date: $dateStr');
+                debugPrint('Cannot parse date: $dateStr');
                 continue;
               }
             }
@@ -86,7 +87,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
             events[normalizedDate]!.add(item);
           }
         } catch (e) {
-          print('Error parsing date for item: $item, error: $e');
+          debugPrint('Error parsing date for item: $item, error: $e');
           // Continue with next item instead of crashing
         }
       }
@@ -98,7 +99,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
         });
       }
     } catch (e) {
-      print('Error fetching timetable: $e');
+      debugPrint('Error fetching timetable: $e');
       if (mounted) {
         setState(() {
           _errorMessage = 'Không thể tải thời khóa biểu. Vui lòng thử lại.';
@@ -123,6 +124,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
         helpText: "CHỌN THÁNG/NĂM",
      );
      if (picked != null) {
+        if (!mounted) return;
         setState(() {
            _focusedDay = picked;
            _selectedDay = picked;
@@ -137,24 +139,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text("Thời khóa biểu"),
-        elevation: 0,
-        actions: [
-           IconButton(
-              icon: const Icon(Icons.refresh),
-              tooltip: "Làm mới",
-              onPressed: _fetchTimetable,
-           ),
-           IconButton(
-              icon: const Icon(Icons.calendar_month),
-              tooltip: "Chọn tháng",
-              onPressed: _selectMonth,
-           )
-        ],
-      ),
-      body: _isLoading
+    final body = _isLoading
           ? const Center(
               child: CircularProgressIndicator(),
             )
@@ -232,7 +217,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
                           shape: BoxShape.circle,
                         ),
                         todayDecoration: BoxDecoration(
-                          color: Colors.blue.withOpacity(0.5),
+                          color: Colors.blue.withValues(alpha: 0.5),
                           shape: BoxShape.circle,
                         ),
                         selectedDecoration: const BoxDecoration(
@@ -270,7 +255,30 @@ class _TimetableScreenState extends State<TimetableScreen> {
                             )
                     ),
                   ],
-                ),
+                );
+
+    if (widget.embedded) {
+      return body;
+    }
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("Thời khóa biểu"),
+        elevation: 0,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.refresh),
+            tooltip: "Làm mới",
+            onPressed: _fetchTimetable,
+          ),
+          IconButton(
+            icon: const Icon(Icons.calendar_month),
+            tooltip: "Chọn tháng",
+            onPressed: _selectMonth,
+          )
+        ],
+      ),
+      body: body,
     );
   }
 

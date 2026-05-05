@@ -119,27 +119,27 @@ const OtpVerify: React.FC = () => {
 
     if (!isReady) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 to-blue-100">
+            <div className="min-h-screen flex items-center justify-center bg-gray-50">
                 <div className="text-gray-500">Đang tải...</div>
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 to-blue-100 p-4">
-            <div className="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border border-white/50 backdrop-blur-sm">
+        <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
+            <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-8 shadow-[0_12px_40px_rgba(15,23,42,0.08)]">
                 <div className="text-center mb-8">
-                    <div className="h-14 w-14 bg-gradient-to-tr from-green-500 to-emerald-600 rounded-2xl mx-auto flex items-center justify-center mb-4 shadow-lg shadow-green-500/30">
+                    <div className="h-12 w-12 bg-blue-600 rounded-xl mx-auto flex items-center justify-center mb-4 shadow-sm">
                         <Shield className="h-7 w-7 text-white" />
                     </div>
-                    <h2 className="text-2xl font-bold text-gray-900">Xác Thực OTP</h2>
+                    <h2 className="text-2xl font-semibold tracking-tight text-gray-900">Xác Thực OTP</h2>
                     <p className="text-gray-500 text-sm mt-2">
                         Mã xác thực đã được gửi đến: <span className="font-semibold text-blue-600">{emailHint}</span>
                     </p>
                 </div>
 
                 {otpMessage && !error && (
-                    <div className="bg-green-50 border border-green-100 text-green-600 p-3 rounded-xl mb-6 text-sm flex items-center gap-2">
+                    <div className="bg-blue-50 border border-blue-100 text-blue-700 p-3 rounded-xl mb-6 text-sm flex items-center gap-2">
                         <span className="text-lg">✉️</span> {otpMessage}
                     </div>
                 )}
@@ -154,12 +154,12 @@ const OtpVerify: React.FC = () => {
                     <div>
                         <label className="block text-gray-700 text-sm font-semibold mb-2 ml-1">Mã OTP (6 số)</label>
                         <div className="relative group">
-                            <Shield className="absolute left-3 top-3 h-5 w-5 text-gray-400 group-focus-within:text-green-500 transition-colors" />
+                            <Shield className="absolute left-3 top-3 h-5 w-5 text-gray-400 group-focus-within:text-blue-500 transition-colors" />
                             <input
                                 type="text"
                                 value={otp}
                                 onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                                className="pl-10 w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500/20 focus:border-green-500 transition-all bg-gray-50 focus:bg-white placeholder-gray-400 text-center text-2xl tracking-[0.5em] font-mono"
+                                className="pl-10 w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all bg-gray-50 focus:bg-white placeholder-gray-400 text-center text-2xl tracking-[0.5em] font-mono"
                                 placeholder="000000"
                                 maxLength={6}
                                 required
@@ -171,7 +171,7 @@ const OtpVerify: React.FC = () => {
                     <button
                         type="submit"
                         disabled={isLoading || otp.length !== 6}
-                        className="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white p-3 rounded-xl hover:shadow-lg hover:shadow-green-500/30 transition-all duration-200 font-semibold text-sm active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-blue-600 text-white p-3 rounded-xl hover:bg-blue-700 hover:shadow-md transition-all duration-200 font-semibold text-sm active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         {isLoading ? 'Đang xác thực...' : 'Xác Nhận OTP'}
                     </button>

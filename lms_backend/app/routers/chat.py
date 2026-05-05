@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.auth.dependencies import get_current_user
 from app.models import ChatGroup, ChatMessage, ChatGroupMember, User, Class, Enrollment
+from app.models.enums import UserRole
 from app.schemas.chat import (
     ChatGroupCreate, ChatGroupResponse, ChatMessageResponse,
     ChatGroupMemberResponse, AddMembersRequest
@@ -18,7 +19,7 @@ def create_chat_group(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    if current_user.role.value != "lecturer":
+    if current_user.role != UserRole.LECTURER:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Only lecturers can create chat groups"
@@ -198,7 +199,7 @@ def add_group_members(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    if current_user.role.value != "lecturer":
+    if current_user.role != UserRole.LECTURER:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Only lecturers can add members"
@@ -243,7 +244,7 @@ def remove_group_member(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    if current_user.role.value != "lecturer":
+    if current_user.role != UserRole.LECTURER:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Only lecturers can remove members"

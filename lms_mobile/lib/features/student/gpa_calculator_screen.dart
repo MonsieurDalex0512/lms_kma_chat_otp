@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'student_provider.dart';
 import 'grade_conversion_table_screen.dart';
+import '../../design_system/lms_tokens.dart';
 
 class GPACalculatorScreen extends StatefulWidget {
   const GPACalculatorScreen({super.key});
@@ -146,15 +147,14 @@ class _GPACalculatorScreenState extends State<GPACalculatorScreen> {
                     children: [
                       // Current CPA Card
                       Card(
-                        elevation: 3,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                          side: const BorderSide(color: LMSColors.border),
+                        ),
                         child: Container(
                           decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: [Colors.blue.shade700, Colors.blue.shade400],
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                            ),
+                            color: LMSColors.primary,
                             borderRadius: BorderRadius.circular(16),
                           ),
                           padding: const EdgeInsets.all(20),
@@ -184,7 +184,7 @@ class _GPACalculatorScreenState extends State<GPACalculatorScreen> {
                                   Container(
                                     padding: const EdgeInsets.all(12),
                                     decoration: BoxDecoration(
-                                      color: Colors.white.withOpacity(0.2),
+                                      color: Colors.white.withValues(alpha: 0.2),
                                       shape: BoxShape.circle,
                                     ),
                                     child: const Icon(Icons.school, color: Colors.white, size: 32),
@@ -210,8 +210,11 @@ class _GPACalculatorScreenState extends State<GPACalculatorScreen> {
 
                       // Input Section
                       Card(
-                        elevation: 2,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          side: const BorderSide(color: LMSColors.border),
+                        ),
                         child: Padding(
                           padding: const EdgeInsets.all(20),
                           child: Column(
@@ -219,7 +222,7 @@ class _GPACalculatorScreenState extends State<GPACalculatorScreen> {
                             children: [
                               Row(
                                 children: [
-                                  Icon(Icons.calculate, color: Colors.blue.shade700, size: 20),
+                                  const Icon(Icons.calculate, color: LMSColors.primary, size: 20),
                                   const SizedBox(width: 8),
                                   const Text(
                                     'Nhập thông tin',
@@ -234,11 +237,7 @@ class _GPACalculatorScreenState extends State<GPACalculatorScreen> {
                                   labelText: 'GPA mong muốn (0.0 - 4.0)',
                                   hintText: 'Ví dụ: 3.5',
                                   prefixIcon: const Icon(Icons.star),
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  filled: true,
-                                  fillColor: Colors.grey.shade50,
+                                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                                 ),
                                 keyboardType: TextInputType.numberWithOptions(decimal: true),
                               ),
@@ -249,11 +248,7 @@ class _GPACalculatorScreenState extends State<GPACalculatorScreen> {
                                   labelText: 'Số tín chỉ còn lại',
                                   hintText: 'Ví dụ: 30',
                                   prefixIcon: const Icon(Icons.credit_card),
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  filled: true,
-                                  fillColor: Colors.grey.shade50,
+                                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                                 ),
                                 keyboardType: TextInputType.number,
                               ),
@@ -281,8 +276,11 @@ class _GPACalculatorScreenState extends State<GPACalculatorScreen> {
                       // Result Section
                       if (_requiredGPA != null) ...[
                         Card(
-                          elevation: 2,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            side: const BorderSide(color: LMSColors.border),
+                          ),
                           child: Container(
                             decoration: BoxDecoration(
                               color: _isAchievable ? Colors.green.shade50 : Colors.red.shade50,
@@ -368,8 +366,11 @@ class _GPACalculatorScreenState extends State<GPACalculatorScreen> {
 
                       // Grade Conversion Table Button
                       Card(
-                        elevation: 2,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          side: const BorderSide(color: LMSColors.border),
+                        ),
                         child: InkWell(
                           onTap: () {
                             Navigator.push(
@@ -430,7 +431,7 @@ class _GPACalculatorScreenState extends State<GPACalculatorScreen> {
   Widget _buildStatItem(String label, String value, Color textColor) {
     return Column(
       children: [
-        Text(label, style: TextStyle(color: textColor.withOpacity(0.8), fontSize: 12)),
+        Text(label, style: TextStyle(color: textColor.withValues(alpha: 0.8), fontSize: 12)),
         const SizedBox(height: 4),
         Text(value, style: TextStyle(color: textColor, fontSize: 18, fontWeight: FontWeight.bold)),
       ],
@@ -443,7 +444,7 @@ class _GPACalculatorScreenState extends State<GPACalculatorScreen> {
       decoration: BoxDecoration(
         color: bgColor,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: textColor.withOpacity(0.3)),
+        border: Border.all(color: textColor.withValues(alpha: 0.3)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'student_provider.dart';
+import '../../design_system/lms_tokens.dart';
 
 class CreateReportScreen extends StatefulWidget {
   const CreateReportScreen({super.key});
@@ -37,14 +38,14 @@ class _CreateReportScreenState extends State<CreateReportScreen> {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Đã tạo yêu cầu thành công!'), backgroundColor: Colors.green),
+          const SnackBar(content: Text('Đã tạo yêu cầu thành công!'), backgroundColor: LMSColors.success),
         );
         Navigator.pop(context);
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Lỗi: $e'), backgroundColor: Colors.red),
+          SnackBar(content: Text('Lỗi: $e'), backgroundColor: LMSColors.danger),
         );
       }
     } finally {
@@ -57,7 +58,6 @@ class _CreateReportScreenState extends State<CreateReportScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Tạo yêu cầu mới'),
-        backgroundColor: Colors.indigo,
       ),
       body: Form(
         key: _formKey,
@@ -65,6 +65,7 @@ class _CreateReportScreenState extends State<CreateReportScreen> {
           padding: const EdgeInsets.all(16),
           children: [
             Card(
+              elevation: 0,
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Column(
@@ -92,6 +93,7 @@ class _CreateReportScreenState extends State<CreateReportScreen> {
             ),
             SizedBox(height: 16),
             Card(
+              elevation: 0,
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Column(
@@ -100,7 +102,7 @@ class _CreateReportScreenState extends State<CreateReportScreen> {
                     Text('Loại yêu cầu', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                     SizedBox(height: 8),
                     DropdownButtonFormField<String>(
-                      value: _selectedType,
+                      initialValue: _selectedType,
                       decoration: InputDecoration(
                         border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                         prefixIcon: Icon(Icons.category),
@@ -121,6 +123,7 @@ class _CreateReportScreenState extends State<CreateReportScreen> {
             ),
             SizedBox(height: 16),
             Card(
+              elevation: 0,
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Column(
@@ -154,8 +157,8 @@ class _CreateReportScreenState extends State<CreateReportScreen> {
             ElevatedButton(
               onPressed: _isSubmitting ? null : _submitReport,
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.indigo,
-                padding: EdgeInsets.symmetric(vertical: 16),
+                backgroundColor: LMSColors.primary,
+                padding: const EdgeInsets.symmetric(vertical: 16),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
               child: _isSubmitting

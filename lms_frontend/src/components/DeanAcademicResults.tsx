@@ -173,7 +173,7 @@ const DeanAcademicResults: React.FC = () => {
                                                     <div className="text-xs text-gray-500">{sem.semester_code}</div>
                                                 </td>
                                                 <td className="px-6 py-4 text-center">
-                                                    <span className={`px-3 py-1 rounded-md font-bold ${sem.gpa >= 3.2 ? 'bg-green-100 text-green-700' :
+                                                    <span className={`px-3 py-1 rounded-md font-bold ${sem.gpa >= 3.2 ? 'bg-blue-100 text-blue-700' :
                                                             sem.gpa >= 2.5 ? 'bg-blue-100 text-blue-700' :
                                                                 'bg-yellow-100 text-yellow-700'
                                                         }`}>

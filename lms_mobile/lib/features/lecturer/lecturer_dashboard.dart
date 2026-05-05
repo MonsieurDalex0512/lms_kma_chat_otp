@@ -5,6 +5,7 @@ import 'lecturer_provider.dart';
 import 'lecturer_class_detail_screen.dart';
 import '../chat/screens/chat_groups_screen.dart';
 import '../../shared/profile_screen.dart';
+import '../../design_system/lms_tokens.dart';
 
 class LecturerDashboard extends StatefulWidget {
   const LecturerDashboard({super.key});
@@ -23,7 +24,10 @@ class _LecturerDashboardState extends State<LecturerDashboard> with SingleTicker
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
-    Future.microtask(() => context.read<LecturerProvider>().fetchClasses());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      context.read<LecturerProvider>().fetchClasses();
+    });
   }
 
   @override
@@ -106,6 +110,9 @@ class _LecturerDashboardState extends State<LecturerDashboard> with SingleTicker
         ],
         bottom: TabBar(
           controller: _tabController,
+          labelColor: LMSColors.primary,
+          unselectedLabelColor: LMSColors.textSecondary,
+          indicatorColor: LMSColors.primary,
           tabs: const [
             Tab(text: 'Lớp Giảng Dạy', icon: Icon(Icons.class_)),
             Tab(text: 'Chat', icon: Icon(Icons.chat)),
@@ -156,14 +163,13 @@ class _LecturerDashboardState extends State<LecturerDashboard> with SingleTicker
                               // Filter Section
                               Container(
                                 padding: const EdgeInsets.all(16),
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
+                                decoration: const BoxDecoration(
+                                  color: LMSColors.surface,
                                   boxShadow: [
                                     BoxShadow(
-                                      color: Colors.grey.withOpacity(0.1),
-                                      spreadRadius: 1,
-                                      blurRadius: 4,
-                                      offset: Offset(0, 2),
+                                      color: Color(0x120A2540),
+                                      blurRadius: 8,
+                                      offset: Offset(0, 3),
                                     ),
                                   ],
                                 ),
@@ -275,18 +281,18 @@ class _LecturerDashboardState extends State<LecturerDashboard> with SingleTicker
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
         decoration: BoxDecoration(
-          color: isSelected ? Colors.indigo.shade700 : Colors.grey.shade200,
+          color: isSelected ? LMSColors.primary : const Color(0xFFE5E7EB),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, size: 16, color: isSelected ? Colors.white : Colors.grey.shade700),
+            Icon(icon, size: 16, color: isSelected ? Colors.white : LMSColors.textSecondary),
             SizedBox(width: 6),
             Text(
               label,
               style: TextStyle(
-                color: isSelected ? Colors.white : Colors.grey.shade700,
+                color: isSelected ? Colors.white : LMSColors.textSecondary,
                 fontSize: 12,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
               ),
@@ -385,12 +391,12 @@ class _LecturerDashboardState extends State<LecturerDashboard> with SingleTicker
                   Container(
                     padding: EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: isCurrent ? Colors.green.shade50 : Colors.indigo.shade50,
+                      color: isCurrent ? const Color(0xFFDCFCE7) : const Color(0xFFEFF6FF),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Icon(
                       isCurrent ? Icons.school : Icons.class_,
-                      color: isCurrent ? Colors.green.shade700 : Colors.indigo.shade700,
+                      color: isCurrent ? LMSColors.success : LMSColors.primary,
                       size: 24,
                     ),
                   ),
@@ -513,7 +519,7 @@ class _LecturerDashboardState extends State<LecturerDashboard> with SingleTicker
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 6, horizontal: 8),
         decoration: BoxDecoration(
-          color: color.withOpacity(0.1),
+          color: color.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(6),
         ),
         child: Row(

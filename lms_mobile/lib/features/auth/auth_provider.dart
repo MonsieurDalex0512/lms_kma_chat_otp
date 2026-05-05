@@ -36,9 +36,9 @@ class AuthProvider with ChangeNotifier {
       if (roleStr != null) {
         if (roleStr == 'student') {
           _role = UserRole.student;
-        } else if (roleStr == 'lecturer')
+        } else if (roleStr == 'lecturer') {
           _role = UserRole.lecturer;
-        else if (roleStr == 'dean') {
+        } else if (roleStr == 'dean') {
           _status = AuthStatus.unauthenticated;
           await logout();
           notifyListeners();

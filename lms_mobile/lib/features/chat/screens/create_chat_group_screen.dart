@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../chat_provider.dart';
 import '../../lecturer/lecturer_provider.dart';
+import '../../../design_system/lms_tokens.dart';
 
 class CreateChatGroupScreen extends StatefulWidget {
   const CreateChatGroupScreen({super.key});
@@ -70,8 +71,6 @@ class _CreateChatGroupScreenState extends State<CreateChatGroupScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Tạo Nhóm Chat'),
-        backgroundColor: Colors.blue,
-        foregroundColor: Colors.white,
       ),
       body: lecturerProvider.isLoading
           ? const Center(child: CircularProgressIndicator())
@@ -98,7 +97,7 @@ class _CreateChatGroupScreenState extends State<CreateChatGroupScreen> {
                     ),
                     const SizedBox(height: 16),
                     DropdownButtonFormField<int>(
-                      value: _selectedClassId,
+                      initialValue: _selectedClassId,
                       decoration: const InputDecoration(
                         labelText: 'Chọn lớp học',
                         border: OutlineInputBorder(),
@@ -127,7 +126,7 @@ class _CreateChatGroupScreenState extends State<CreateChatGroupScreen> {
                     ElevatedButton(
                       onPressed: _isLoading ? null : _createGroup,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.blue,
+                        backgroundColor: LMSColors.primary,
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(vertical: 16),
                       ),
@@ -144,7 +143,7 @@ class _CreateChatGroupScreenState extends State<CreateChatGroupScreen> {
                     ),
                     const SizedBox(height: 16),
                     const Card(
-                      color: Colors.blue,
+                      color: LMSColors.primary,
                       child: Padding(
                         padding: EdgeInsets.all(16),
                         child: Column(

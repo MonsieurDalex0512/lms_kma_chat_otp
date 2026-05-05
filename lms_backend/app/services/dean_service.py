@@ -1,5 +1,7 @@
 from typing import List, Optional
 from datetime import datetime
+import re
+import unicodedata
 from sqlalchemy.orm import Session
 from sqlalchemy import desc, or_
 from app.models.user import Student, User, Lecturer
@@ -10,6 +12,22 @@ from app.utils.academic_calculator import calculate_and_save_semester_result, up
 from app.schemas.user import UserCreate, UserUpdate
 from app.models.enums import UserRole
 from app.crud.user import create_user
+
+
+def _normalize_code(code: Optional[str], prefix: str) -> Optional[str]:
+    if not code:
+        return None
+    compact_code = code.strip().upper().replace(" ", "")
+    return compact_code if compact_code.startswith(prefix) else f"{prefix}{compact_code}"
+
+
+def _slugify_full_name(full_name: Optional[str]) -> str:
+    if not full_name:
+        return ""
+    normalized = unicodedata.normalize("NFD", full_name)
+    no_accents = "".join(ch for ch in normalized if unicodedata.category(ch) != "Mn")
+    no_accents = no_accents.replace("đ", "d").replace("Đ", "D").lower()
+    return re.sub(r"[^a-z0-9]", "", no_accents)
 
 
 def get_academic_results_by_semester(semester_id: int, db: Session, skip: int = 0, limit: int = 100):
@@ -101,9 +119,12 @@ def create_lecturer(db: Session, user_in: UserCreate):
         raise ValueError("Username already registered")
         
     user = create_user(db, user_in)
+    lecturer_code = _normalize_code(user_in.lecturer_code, "GV") or f"GV{user.id}"
+    if db.query(Lecturer).filter(Lecturer.lecturer_code == lecturer_code).first():
+        raise ValueError("Lecturer code already exists")
     lecturer_profile = Lecturer(
         user_id=user.id, 
-        lecturer_code=f"LEC{user.id}",
+        lecturer_code=lecturer_code,
         department_id=user_in.department_id
     )
     db.add(lecturer_profile)
@@ -123,6 +144,7 @@ def list_lecturers(db: Session, skip: int = 0, limit: int = 100):
             "phone_number": lec.phone_number,
             "role": lec.role,
             "student_code": None,
+            "lecturer_code": lec.lecturer.lecturer_code if lec.lecturer else None,
             "department_name": lec.lecturer.department.name if lec.lecturer and lec.lecturer.department else None,
             "is_active": True
         }
@@ -143,6 +165,8 @@ def update_lecturer(db: Session, user_id: int, user_in: UserUpdate):
     
     if user_in.department_id is not None and db_user.lecturer:
         db_user.lecturer.department_id = user_in.department_id
+    if user_in.lecturer_code and db_user.lecturer:
+        db_user.lecturer.lecturer_code = _normalize_code(user_in.lecturer_code, "GV")
     
     db.commit()
     db.refresh(db_user)
@@ -174,7 +198,7 @@ def create_student(db: Session, user_in: UserCreate):
         raise ValueError("Username already registered")
         
     user = create_user(db, user_in)
-    code = user_in.student_code if user_in.student_code else f"STU{user.id}"
+    code = _normalize_code(user_in.student_code, "SV") or f"SV{user.id}"
     
     if db.query(Student).filter(Student.student_code == code).first():
         raise ValueError("Student code already exists")
@@ -218,17 +242,27 @@ def update_student(db: Session, user_id: int, user_in: UserUpdate):
         db_user.phone_number = user_in.phone_number
     
     if user_in.student_code and db_user.student:
-        db_user.student.student_code = user_in.student_code
+        db_user.student.student_code = _normalize_code(user_in.student_code, "SV")
     
     if user_in.department_id is not None and db_user.student:
         db_user.student.department_id = user_in.department_id
+
+    if db_user.student:
+        username_base = _slugify_full_name(db_user.full_name)
+        if username_base and db_user.student.student_code:
+            generated_username = f"{username_base}{db_user.student.student_code}"
+            duplicate_user = db.query(User).filter(User.username == generated_username, User.id != db_user.id).first()
+            if duplicate_user:
+                raise ValueError("Generated username already exists")
+            db_user.username = generated_username
+            db_user.email = f"{generated_username}@actvn.edu.vn"
     
     db.commit()
     db.refresh(db_user)
     return db_user
 
 def get_all_students(db: Session):
-    students = db.query(User).filter(User.role == "STUDENT").all()
+    students = db.query(User).filter(User.role == UserRole.STUDENT).all()
     result = []
     for stu in students:
         result.append({

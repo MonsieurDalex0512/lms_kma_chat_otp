@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.models.report import Report, ReportStatus, ReportType
 from app.models.user import Student
 
-def create_report(student_id: int, title: str, description: str, report_type: str, db: Session):
+def create_report(student_id: int, title: str, description: str, report_type: ReportType, db: Session):
     report = Report(
         student_id=student_id,
         title=title,
@@ -39,7 +39,7 @@ def get_student_reports(student_id: int, db: Session):
         for r in reports
     ]
 
-def get_all_reports(status_filter: Optional[str], db: Session, skip: int = 0, limit: int = 100):
+def get_all_reports(status_filter: Optional[ReportStatus], db: Session, skip: int = 0, limit: int = 100):
     query = db.query(Report)
     
     if status_filter:
@@ -87,14 +87,14 @@ def get_report_by_id(report_id: int, db: Session):
         "resolved_by_name": report.resolved_by_user.full_name if report.resolved_by_user else None
     }
 
-def update_report(report_id: int, status: Optional[str], dean_response: Optional[str], dean_id: int, db: Session):
+def update_report(report_id: int, status: Optional[ReportStatus], dean_response: Optional[str], dean_id: int, db: Session):
     report = db.query(Report).filter(Report.id == report_id).first()
     if not report:
         return None
     
     if status:
         report.status = status
-        if status in [ReportStatus.RESOLVED.value, ReportStatus.REJECTED.value]:
+        if status in [ReportStatus.RESOLVED, ReportStatus.REJECTED]:
             report.resolved_at = datetime.now()
             report.resolved_by = dean_id
     

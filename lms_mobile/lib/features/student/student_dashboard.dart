@@ -4,6 +4,7 @@ import '../auth/auth_provider.dart';
 import '../../shared/profile_screen.dart';
 import 'student_home_screen.dart';
 import 'search_screen.dart';
+import '../../design_system/lms_tokens.dart';
 
 class StudentDashboard extends StatefulWidget {
   const StudentDashboard({super.key});
@@ -26,7 +27,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
     final authProvider = context.read<AuthProvider>();
 
     return Scaffold(
-      backgroundColor: Colors.grey[100],
+      backgroundColor: LMSColors.background,
       appBar: AppBar(
         title: Text(_getTitle()),
         elevation: 0,
@@ -50,8 +51,8 @@ class _StudentDashboardState extends State<StudentDashboard> {
             _currentIndex = index;
           });
         },
-        selectedItemColor: Colors.blue,
-        unselectedItemColor: Colors.grey,
+        selectedItemColor: LMSColors.primary,
+        unselectedItemColor: LMSColors.textTertiary,
         type: BottomNavigationBarType.fixed,
         items: const [
           BottomNavigationBarItem(

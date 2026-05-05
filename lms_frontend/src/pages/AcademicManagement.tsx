@@ -141,46 +141,46 @@ const AcademicManagement: React.FC = () => {
     const filteredSemesters = semesters.filter(s => s.academic_year_id === selectedYear);
 
     return (
-        <div className="space-y-6">
-            <h1 className="text-2xl font-bold text-gray-800">Quản Lý Năm Học & Học Kỳ</h1>
+        <div className="space-y-6 pb-10">
+            <h1 className="text-2xl font-bold tracking-tight text-gray-800">Quản Lý Năm Học & Học Kỳ</h1>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {/* Academic Years List */}
-                <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 col-span-1">
+                <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 col-span-1">
                     <div className="flex justify-between items-center mb-4">
-                        <h2 className="text-lg font-semibold flex items-center gap-2">
+                        <h2 className="text-lg font-semibold text-gray-800 flex items-center gap-2">
                             <Calendar className="h-5 w-5 text-blue-600" /> Năm Học
                         </h2>
-                        <button onClick={() => { setShowYearForm(true); setEditingYear(null); setYearFormData({ year: '', start_date: '', end_date: '', is_active: true }); }} className="p-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100">
+                        <button onClick={() => { setShowYearForm(true); setEditingYear(null); setYearFormData({ year: '', start_date: '', end_date: '', is_active: true }); }} className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-blue-100 bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors">
                             <Plus className="h-4 w-4" />
                         </button>
                     </div>
 
                     {showYearForm && (
-                        <div className="mb-4 p-4 bg-gray-50 rounded-lg space-y-3 border border-blue-100">
+                        <div className="mb-4 p-4 bg-gray-50 rounded-xl space-y-3 border border-gray-200">
                             <h3 className="font-semibold text-sm text-blue-800">{editingYear ? 'Sửa Năm Học' : 'Thêm Năm Học'}</h3>
                             <input
                                 placeholder="Ví dụ: 2023-2024"
-                                className="w-full p-2 border rounded"
+                                className="w-full rounded-lg border border-gray-200 bg-white p-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                                 value={yearFormData.year}
                                 onChange={e => setYearFormData({ ...yearFormData, year: e.target.value })}
                             />
                             <div className="grid grid-cols-2 gap-2">
-                                <input type="date" className="p-2 border rounded" value={yearFormData.start_date} onChange={e => setYearFormData({ ...yearFormData, start_date: e.target.value })} />
-                                <input type="date" className="p-2 border rounded" value={yearFormData.end_date} onChange={e => setYearFormData({ ...yearFormData, end_date: e.target.value })} />
+                                <input type="date" className="rounded-lg border border-gray-200 bg-white p-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100" value={yearFormData.start_date} onChange={e => setYearFormData({ ...yearFormData, start_date: e.target.value })} />
+                                <input type="date" className="rounded-lg border border-gray-200 bg-white p-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100" value={yearFormData.end_date} onChange={e => setYearFormData({ ...yearFormData, end_date: e.target.value })} />
                             </div>
                             <div className="flex items-center gap-2" onClick={e => e.stopPropagation()}>
                                 <span className="text-sm text-gray-600">Active:</span>
                                 <button
                                     onClick={() => setYearFormData({ ...yearFormData, is_active: !yearFormData.is_active })}
-                                    className={`w-10 h-5 rounded-full flex items-center px-1 transition-colors ${yearFormData.is_active ? 'bg-green-500' : 'bg-gray-300'}`}
+                                    className={`w-10 h-5 rounded-full flex items-center px-1 transition-colors ${yearFormData.is_active ? 'bg-blue-500' : 'bg-gray-300'}`}
                                 >
                                     <div className={`w-3 h-3 bg-white rounded-full transition-transform ${yearFormData.is_active ? 'translate-x-5' : ''}`} />
                                 </button>
                             </div>
                             <div className="flex gap-2 justify-end">
-                                <button onClick={() => setShowYearForm(false)} className="px-3 py-1 bg-gray-200 rounded text-sm text-gray-700">Hủy</button>
-                                <button onClick={handleSaveYear} className="px-3 py-1 bg-blue-600 text-white rounded text-sm">Lưu</button>
+                                <button onClick={() => setShowYearForm(false)} className="px-3 py-1.5 bg-gray-200 hover:bg-gray-300 rounded-lg text-sm text-gray-700 transition-colors">Hủy</button>
+                                <button onClick={handleSaveYear} className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm transition-colors">Lưu</button>
                             </div>
                         </div>
                     )}
@@ -198,7 +198,7 @@ const AcademicManagement: React.FC = () => {
                                 >
                                     <div className="flex items-center gap-2">
                                         <p className="font-medium text-gray-900">{year.year}</p>
-                                        <span className={`w-2 h-2 rounded-full ${year.is_active ? 'bg-green-500' : 'bg-gray-300'}`} />
+                                        <span className={`w-2 h-2 rounded-full ${year.is_active ? 'bg-blue-500' : 'bg-gray-300'}`} />
                                     </div>
                                     <p className="text-xs text-gray-500">{year.start_date} - {year.end_date}</p>
                                 </div>
@@ -216,28 +216,28 @@ const AcademicManagement: React.FC = () => {
                 </div>
 
                 {/* Semesters List */}
-                <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 col-span-2">
+                <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 col-span-2">
                     <div className="flex justify-between items-center mb-4">
-                        <h2 className="text-lg font-semibold">
+                        <h2 className="text-lg font-semibold text-gray-800">
                             {selectedYear
                                 ? `Học Kỳ của Năm ${years.find(y => y.id === selectedYear)?.year}`
                                 : 'Chọn năm học để xem học kỳ'}
                         </h2>
                         {selectedYear && (
-                            <button onClick={() => { setShowSemesterForm(true); setEditingSemester(null); setSemesterFormData({ code: '', name: '', semester_number: 1, start_date: '', end_date: '' }); }} className="px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2 text-sm font-medium">
+                            <button onClick={() => { setShowSemesterForm(true); setEditingSemester(null); setSemesterFormData({ code: '', name: '', semester_number: 1, start_date: '', end_date: '' }); }} className="px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2 text-sm font-medium transition-colors">
                                 <Plus className="h-4 w-4" /> Thêm Học Kỳ
                             </button>
                         )}
                     </div>
 
                     {showSemesterForm && selectedYear && (
-                        <div className="mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200 grid grid-cols-2 gap-4">
+                        <div className="mb-6 p-4 bg-gray-50 rounded-xl border border-gray-200 grid grid-cols-2 gap-4">
                             <div className="col-span-2 text-sm font-semibold text-blue-800">{editingSemester ? 'Cập Nhật Học Kỳ' : 'Thêm Học Kỳ Mới'}</div>
                             <div className="col-span-2 md:col-span-1">
                                 <label className="block text-xs font-medium text-gray-500 mb-1">Mã Học Kỳ</label>
                                 <input
                                     placeholder="20231"
-                                    className="w-full p-2 border rounded"
+                                    className="w-full p-2.5 border border-gray-200 bg-white rounded-lg text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                                     value={semesterFormData.code}
                                     onChange={e => setSemesterFormData({ ...semesterFormData, code: e.target.value })}
                                 />
@@ -246,7 +246,7 @@ const AcademicManagement: React.FC = () => {
                                 <label className="block text-xs font-medium text-gray-500 mb-1">Tên Học Kỳ</label>
                                 <input
                                     placeholder="Học kỳ 1"
-                                    className="w-full p-2 border rounded"
+                                    className="w-full p-2.5 border border-gray-200 bg-white rounded-lg text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                                     value={semesterFormData.name}
                                     onChange={e => setSemesterFormData({ ...semesterFormData, name: e.target.value })}
                                 />
@@ -254,7 +254,7 @@ const AcademicManagement: React.FC = () => {
                             <div>
                                 <label className="block text-xs font-medium text-gray-500 mb-1">Số thứ tự</label>
                                 <select
-                                    className="w-full p-2 border rounded"
+                                    className="w-full p-2.5 border border-gray-200 bg-white rounded-lg text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                                     value={semesterFormData.semester_number}
                                     onChange={e => setSemesterFormData({ ...semesterFormData, semester_number: parseInt(e.target.value) })}
                                 >
@@ -266,16 +266,16 @@ const AcademicManagement: React.FC = () => {
                             <div className="grid grid-cols-2 gap-2 col-span-2 md:col-span-1">
                                 <div>
                                     <label className="block text-xs font-medium text-gray-500 mb-1">Bắt đầu</label>
-                                    <input type="date" className="w-full p-2 border rounded" value={semesterFormData.start_date} onChange={e => setSemesterFormData({ ...semesterFormData, start_date: e.target.value })} />
+                                    <input type="date" className="w-full p-2.5 border border-gray-200 bg-white rounded-lg text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100" value={semesterFormData.start_date} onChange={e => setSemesterFormData({ ...semesterFormData, start_date: e.target.value })} />
                                 </div>
                                 <div>
                                     <label className="block text-xs font-medium text-gray-500 mb-1">Kết thúc</label>
-                                    <input type="date" className="w-full p-2 border rounded" value={semesterFormData.end_date} onChange={e => setSemesterFormData({ ...semesterFormData, end_date: e.target.value })} />
+                                    <input type="date" className="w-full p-2.5 border border-gray-200 bg-white rounded-lg text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100" value={semesterFormData.end_date} onChange={e => setSemesterFormData({ ...semesterFormData, end_date: e.target.value })} />
                                 </div>
                             </div>
                             <div className="col-span-2 flex justify-end gap-2 mt-2">
-                                <button onClick={() => setShowSemesterForm(false)} className="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded">Hủy</button>
-                                <button onClick={handleSaveSemester} className="px-4 py-2 bg-blue-600 text-white rounded">Lưu</button>
+                                <button onClick={() => setShowSemesterForm(false)} className="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors">Hủy</button>
+                                <button onClick={handleSaveSemester} className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors">Lưu</button>
                             </div>
                         </div>
                     )}
@@ -295,13 +295,13 @@ const AcademicManagement: React.FC = () => {
                                 <div key={sem.id} className="bg-white border border-gray-200 p-4 rounded-xl flex justify-between items-center group hover:border-blue-200 hover:shadow-sm transition-all">
                                     <div className="flex items-center gap-4">
                                         <div className={`h-10 w-10 rounded-full flex items-center justify-center font-bold text-sm
-                                            ${sem.is_active ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
+                                            ${sem.is_active ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-500'}`}>
                                             {sem.semester_number}
                                         </div>
                                         <div>
                                             <div className="flex items-center gap-2">
                                                 <h3 className="font-semibold text-gray-800">{sem.name}</h3>
-                                                {sem.is_active && <span className="px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded-full font-medium">Active</span>}
+                                                {sem.is_active && <span className="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs rounded-full font-medium">Active</span>}
                                             </div>
                                             <p className="text-sm text-gray-500">{sem.code} • {sem.start_date} đến {sem.end_date}</p>
                                         </div>
@@ -310,13 +310,13 @@ const AcademicManagement: React.FC = () => {
                                         {!sem.is_active ? (
                                             <button
                                                 onClick={() => handleActivateSemester(sem.id)}
-                                                className="flex items-center gap-1 px-3 py-1 bg-white border border-gray-200 text-gray-500 hover:text-green-600 hover:border-green-200 hover:bg-green-50 rounded-lg text-xs font-medium transition-all shadow-sm"
+                                                className="flex items-center gap-1 px-3 py-1 bg-white border border-gray-200 text-gray-500 hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50 rounded-lg text-xs font-medium transition-all shadow-sm"
                                                 title="Đặt làm học kỳ hiện tại"
                                             >
                                                 <Power className="h-3 w-3" /> Kích hoạt
                                             </button>
                                         ) : (
-                                            <span className="flex items-center gap-1 px-3 py-1 bg-green-50 text-green-700 border border-green-100 rounded-lg text-xs font-medium shadow-sm">
+                                            <span className="flex items-center gap-1 px-3 py-1 bg-blue-50 text-blue-700 border border-blue-100 rounded-lg text-xs font-medium shadow-sm">
                                                 <CheckCircle className="h-3 w-3" /> Đang hoạt động
                                             </span>
                                         )}

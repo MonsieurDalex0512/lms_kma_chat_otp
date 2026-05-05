@@ -1,23 +1,19 @@
-import 'package:socket_io_client/socket_io_client.dart' as IO;
+import 'package:socket_io_client/socket_io_client.dart' as io;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter/foundation.dart';
 import '../../../core/api_client.dart';
 
 class SocketService {
-  IO.Socket? _socket;
+  io.Socket? _socket;
   bool _isConnected = false;
+  String? _activeToken;
   Function(dynamic)? _messageCallback;
   Function()? onConnectCallback; 
   
   bool get isConnected => _isConnected;
-  IO.Socket? get socket => _socket;
+  io.Socket? get socket => _socket;
 
   Future<void> connect() async {
-    if (_socket != null) {
-       if (_isConnected) return;
-       _socket!.connect();
-       return;
-    }
-
     final prefs = await SharedPreferences.getInstance();
     final token = prefs.getString('access_token');
 
@@ -25,18 +21,38 @@ class SocketService {
       throw Exception('No access token found');
     }
 
-    print('Connecting to Socket.IO at: ${ApiClient.baseUrl}');
+    // Important: when switching accounts in the same app session,
+    // force a fresh socket so sender identity matches current token.
+    if (_socket != null && _activeToken != null && _activeToken != token) {
+      debugPrint('SocketService: Token changed, recreating socket connection');
+      _socket!.disconnect();
+      _socket!.dispose();
+      _socket = null;
+      _isConnected = false;
+      _activeToken = null;
+    }
+
+    if (_socket != null) {
+       if (_isConnected) return;
+       _socket!.connect();
+       return;
+    }
+
+    debugPrint('Connecting to Socket.IO at: ${ApiClient.baseUrl}');
     
-    _socket = IO.io(
+    _socket = io.io(
       ApiClient.baseUrl,
-      IO.OptionBuilder()
+      io.OptionBuilder()
           .setPath('/socket.io') 
           .setTransports(['websocket', 'polling'])
+          .setReconnectionAttempts(5)
           .enableAutoConnect()
+          .enableForceNew()
           .setAuth({'token': token})
           .setExtraHeaders({'Authorization': 'Bearer $token'})
           .build(),
     );
+    _activeToken = token;
 
     _setupSocketListeners();
     _socket!.connect();
@@ -46,7 +62,7 @@ class SocketService {
     if (_socket == null) return;
 
     _socket!.onConnect((_) {
-      print('SocketService: Socket connected successfully');
+      debugPrint('SocketService: Socket connected successfully');
       _isConnected = true;
       
       if (onConnectCallback != null) {
@@ -55,30 +71,30 @@ class SocketService {
     });
 
     _socket!.onDisconnect((_) {
-      print('SocketService: Socket disconnected');
+      debugPrint('SocketService: Socket disconnected');
       _isConnected = false;
     });
 
     _socket!.onConnectError((error) {
-      print('SocketService: Socket connection error: $error');
+      debugPrint('SocketService: Socket connection error: $error');
       _isConnected = false;
     });
 
     _socket!.onError((error) {
-      print('SocketService: Socket error: $error');
+      debugPrint('SocketService: Socket error: $error');
     });
 
     _socket!.onAny((event, data) {
-      print('SocketService: DEBUG - Received event: $event');
+      debugPrint('SocketService: DEBUG - Received event: $event');
 
     });
 
     _socket!.on('new_message', (data) {
-      print('SocketService: *** RECEIVED new_message ***');
+      debugPrint('SocketService: *** RECEIVED new_message ***');
       if (_messageCallback != null) {
         _messageCallback!(data);
       } else {
-        print('SocketService: WARNING - Received message but no callback registered');
+        debugPrint('SocketService: WARNING - Received message but no callback registered');
       }
     });
   }
@@ -89,12 +105,13 @@ class SocketService {
       _socket!.dispose(); 
       _socket = null;
       _isConnected = false;
+      _activeToken = null;
     }
   }
 
   Future<void> joinGroup(int groupId) async {
     if (_socket == null || !_isConnected) {
-      print('SocketService: ensure connected before joinGroup');
+      debugPrint('SocketService: ensure connected before joinGroup');
       await connect();
       int retries = 0;
       while (!_isConnected && retries < 10) {
@@ -103,26 +120,26 @@ class SocketService {
       }
     }
 
-    print('SocketService: Joining group: $groupId');
+    debugPrint('SocketService: Joining group: $groupId');
     _socket!.emitWithAck('join_group', {'group_id': groupId}, ack: (data) {
-      print('SocketService: join_group ack response: $data');
+      debugPrint('SocketService: join_group ack response: $data');
     });
   }
 
   Future<void> leaveGroup(int groupId) async {
     if (_socket == null || !_isConnected) return;
 
-    print('SocketService: Leaving group: $groupId');
+    debugPrint('SocketService: Leaving group: $groupId');
     _socket!.emit('leave_group', {'group_id': groupId});
   }
 
   Future<void> sendMessage(int groupId, String encryptedContent) async {
     if (_socket == null || !_isConnected) {
-       print('SocketService: ensure connected before sendMessage');
+       debugPrint('SocketService: ensure connected before sendMessage');
        await connect();
     }
 
-    print('SocketService: Sending message to group $groupId');
+    debugPrint('SocketService: Sending message to group $groupId');
     _socket!.emit('send_message', {
       'group_id': groupId,
       'encrypted_content': encryptedContent,
@@ -130,12 +147,12 @@ class SocketService {
   }
 
   void onNewMessage(Function(dynamic) callback) {
-    print('SocketService: Updated message callback');
+    debugPrint('SocketService: Updated message callback');
     _messageCallback = callback;
   }
 
   void offNewMessage() {
-    print('SocketService: Cleared message callback');
+    debugPrint('SocketService: Cleared message callback');
     _messageCallback = null;
   }
 }

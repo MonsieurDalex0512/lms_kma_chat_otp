@@ -21,6 +21,7 @@ class UserBase(BaseModel):
 class UserCreate(UserBase):
     password: str
     student_code: Optional[str] = None
+    lecturer_code: Optional[str] = None
     department_id: Optional[int] = None
 
 class UserUpdate(BaseModel):
@@ -28,12 +29,14 @@ class UserUpdate(BaseModel):
     email: Optional[str] = None
     phone_number: Optional[str] = None
     student_code: Optional[str] = None
+    lecturer_code: Optional[str] = None
     department_id: Optional[int] = None
 
 class User(UserBase):
     id: int
     is_active: bool = True
     student_code: Optional[str] = None
+    lecturer_code: Optional[str] = None
     department_name: Optional[str] = None
 
     class Config:

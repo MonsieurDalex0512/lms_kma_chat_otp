@@ -75,7 +75,7 @@ const Courses: React.FC = () => {
     }
 
     return (
-        <div className="space-y-6 animate-in fade-in duration-500">
+        <div className="space-y-6 animate-in fade-in duration-500 pb-8">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div>
                     <h2 className="text-2xl font-bold text-gray-900">Quản Lý Học Phần</h2>
@@ -83,15 +83,26 @@ const Courses: React.FC = () => {
                 </div>
                 <button
                     onClick={() => { resetForm(); setShowModal(true); }}
-                    className="bg-blue-600 text-white px-5 py-2.5 rounded-xl flex items-center gap-2 hover:bg-blue-700 shadow-lg shadow-blue-500/20 transition-all active:scale-95 font-medium"
+                    className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-white shadow-lg shadow-blue-500/20 transition-all hover:bg-blue-700 active:scale-95 font-medium"
                 >
                     <Plus className="h-5 w-5" /> Thêm Học Phần
                 </button>
             </div>
 
+            <div className="rounded-2xl border border-gray-200 bg-white px-5 py-4 shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <p className="text-xs font-semibold uppercase tracking-wide text-blue-600">Tổng quan học phần</p>
+                    </div>
+                    <div className="rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-700">
+                        Tổng số học phần: <span className="font-semibold text-gray-900">{courses.length}</span>
+                    </div>
+                </div>
+            </div>
+
             {showModal && (
                 <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-                    <div className="bg-white p-8 rounded-2xl w-full max-w-md shadow-2xl animate-in zoom-in-95 duration-200">
+                    <div className="bg-white p-7 rounded-2xl w-full max-w-md shadow-2xl animate-in zoom-in-95 duration-200 border border-gray-100">
                         <div className="flex justify-between items-center mb-6">
                             <h3 className="text-xl font-bold text-gray-900">{editingCourse ? 'Cập Nhật Học Phần' : 'Thêm Học Phần Mới'}</h3>
                             <button onClick={() => setShowModal(false)} className="text-gray-400 hover:text-gray-600">✕</button>
@@ -107,7 +118,7 @@ const Courses: React.FC = () => {
                                         <BookOpen className="h-5 w-5 text-gray-400" />
                                     </div>
                                     <input
-                                        className="w-full pl-10 border border-gray-200 p-3 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all"
+                                        className="w-full rounded-xl border border-gray-200 bg-white p-3 pl-10 outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                                         value={formData.code}
                                         onChange={e => setFormData({ ...formData, code: e.target.value })}
                                         placeholder="VD: IT3040"
@@ -118,7 +129,7 @@ const Courses: React.FC = () => {
                             <div>
                                 <label className="block text-sm font-semibold text-gray-700 mb-1">Tên Học Phần</label>
                                 <input
-                                    className="w-full border border-gray-200 p-3 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all"
+                                    className="w-full rounded-xl border border-gray-200 bg-white p-3 outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                                     value={formData.name}
                                     onChange={e => setFormData({ ...formData, name: e.target.value })}
                                     required
@@ -128,7 +139,7 @@ const Courses: React.FC = () => {
                                 <label className="block text-sm font-semibold text-gray-700 mb-1">Số Tín Chỉ</label>
                                 <input
                                     type="number"
-                                    className="w-full border border-gray-200 p-3 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all"
+                                    className="w-full rounded-xl border border-gray-200 bg-white p-3 outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                                     value={formData.credits}
                                     onChange={e => setFormData({ ...formData, credits: parseInt(e.target.value) })}
                                     required
@@ -139,13 +150,13 @@ const Courses: React.FC = () => {
                                 <button
                                     type="button"
                                     onClick={() => setShowModal(false)}
-                                    className="text-gray-600 px-5 py-2.5 hover:bg-gray-100 rounded-xl font-medium transition-colors"
+                                    className="rounded-xl px-5 py-2.5 font-medium text-gray-600 transition-colors hover:bg-gray-100"
                                 >
                                     Hủy
                                 </button>
                                 <button
                                     type="submit"
-                                    className="bg-blue-600 text-white px-5 py-2.5 rounded-xl hover:bg-blue-700 font-medium shadow-lg shadow-blue-500/30 transition-all"
+                                    className="rounded-xl bg-blue-600 px-5 py-2.5 font-medium text-white shadow-lg shadow-blue-500/30 transition-all hover:bg-blue-700"
                                 >
                                     {editingCourse ? 'Cập Nhật' : 'Tạo Mới'}
                                 </button>
@@ -161,22 +172,27 @@ const Courses: React.FC = () => {
                 </div>
             ) : (
                 <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                    <table className="w-full text-left text-sm text-gray-600">
-                        <thead className="bg-gray-50/50 text-gray-800 font-semibold uppercase text-xs">
+                    <div className="overflow-x-auto">
+                    <table className="w-full min-w-[720px] text-left text-sm text-gray-600">
+                        <thead className="bg-gray-50 text-gray-700 font-semibold uppercase text-xs tracking-wide border-b border-gray-200">
                             <tr>
-                                <th className="px-6 py-4">Mã HP</th>
-                                <th className="px-6 py-4">Tên Học Phần</th>
-                                <th className="px-6 py-4 text-center">Tín Chỉ</th>
-                                <th className="px-6 py-4 text-right">Thao Tác</th>
+                                <th className="w-[160px] px-6 py-3.5">Mã HP</th>
+                                <th className="px-6 py-3.5">Tên Học Phần</th>
+                                <th className="w-[140px] px-6 py-3.5 text-center">Tín Chỉ</th>
+                                <th className="w-[140px] px-6 py-3.5 text-right">Thao Tác</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-100">
-                            {courses.map(course => (
-                                <tr key={course.id} className="hover:bg-blue-50/50 transition-colors group">
-                                    <td className="px-6 py-4 font-bold text-blue-600">{course.code}</td>
+                            {courses.map((course, index) => (
+                                <tr key={course.id} className={`transition-colors group hover:bg-blue-50/40 ${index % 2 === 0 ? 'bg-white' : 'bg-gray-50/40'}`}>
+                                    <td className="px-6 py-4">
+                                        <span className="inline-flex rounded-lg bg-blue-50 px-2.5 py-1 text-sm font-semibold text-blue-700 border border-blue-100">
+                                            {course.code}
+                                        </span>
+                                    </td>
                                     <td className="px-6 py-4 font-medium text-gray-900">{course.name}</td>
                                     <td className="px-6 py-4 text-center">
-                                        <span className="bg-gray-100 text-gray-700 px-2.5 py-1 rounded-md text-xs font-bold">
+                                        <span className="inline-flex min-w-10 items-center justify-center rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1 text-xs font-semibold text-gray-700">
                                             {course.credits}
                                         </span>
                                     </td>
@@ -184,15 +200,17 @@ const Courses: React.FC = () => {
                                         <div className="flex justify-end gap-2">
                                             <button
                                                 onClick={() => openEditModal(course)}
-                                                className="text-gray-400 hover:text-blue-600 hover:bg-blue-50 transition-colors p-2 rounded-lg"
+                                                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-gray-500 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600"
+                                                title="Chỉnh sửa"
                                             >
-                                                <Edit2 className="h-4.5 w-4.5" />
+                                                <Edit2 className="h-4 w-4" />
                                             </button>
                                             <button
                                                 onClick={() => handleDelete(course.id)}
-                                                className="text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors p-2 rounded-lg"
+                                                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-gray-500 transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-500"
+                                                title="Xóa"
                                             >
-                                                <Trash2 className="h-4.5 w-4.5" />
+                                                <Trash2 className="h-4 w-4" />
                                             </button>
                                         </div>
                                     </td>
@@ -200,11 +218,12 @@ const Courses: React.FC = () => {
                             ))}
                             {courses.length === 0 && (
                                 <tr>
-                                    <td colSpan={4} className="px-6 py-10 text-center text-gray-400 italic">Chưa có học phần nào</td>
+                                    <td colSpan={4} className="px-6 py-12 text-center text-gray-400 italic">Chưa có học phần nào</td>
                                 </tr>
                             )}
                         </tbody>
                     </table>
+                    </div>
                 </div>
             )}
         </div>

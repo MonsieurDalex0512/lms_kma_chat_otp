@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 import '../../core/api_client.dart';
-import '../auth/auth_provider.dart';
+import '../../design_system/lms_tokens.dart';
 
 class TuitionScreen extends StatefulWidget {
   const TuitionScreen({super.key});
@@ -71,12 +70,9 @@ class _TuitionScreenState extends State<TuitionScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Tra cứu học phí', style: TextStyle(fontWeight: FontWeight.bold)),
-        backgroundColor: Colors.amber[700],
-        foregroundColor: Colors.white,
         elevation: 0,
         centerTitle: true,
       ),
-      backgroundColor: Colors.grey[50],
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : _tuitions.isEmpty
@@ -93,8 +89,11 @@ class _TuitionScreenState extends State<TuitionScreen> {
 
                     return Card(
                       margin: const EdgeInsets.only(bottom: 16),
-                      elevation: 2,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                        side: const BorderSide(color: LMSColors.border),
+                      ),
                       child: Column(
                         children: [
                           Container(
@@ -112,10 +111,10 @@ class _TuitionScreenState extends State<TuitionScreen> {
                                     Container(
                                        padding: const EdgeInsets.all(8),
                                        decoration: BoxDecoration(
-                                          color: Colors.amber[100],
+                                          color: const Color(0xFFEFF6FF),
                                           borderRadius: BorderRadius.circular(8)
                                        ),
-                                       child: Icon(Icons.school, color: Colors.amber[800]),
+                                       child: const Icon(Icons.school, color: LMSColors.primary),
                                     ),
                                     const SizedBox(width: 12),
                                     Text(
@@ -127,7 +126,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
                                 Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                                   decoration: BoxDecoration(
-                                    color: _getStatusColor(status).withOpacity(0.1),
+                                    color: _getStatusColor(status).withValues(alpha: 0.1),
                                     borderRadius: BorderRadius.circular(20),
                                     border: Border.all(color: _getStatusColor(status)),
                                   ),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:socket_io_client/socket_io_client.dart' as IO;
+import 'package:socket_io_client/socket_io_client.dart' as io;
 import 'models/chat_models.dart';
 import 'services/chat_api_service.dart';
 import 'services/socket_service.dart';
@@ -11,8 +11,8 @@ class ChatProvider with ChangeNotifier {
   final EncryptionService _encryptionService = EncryptionService();
 
   List<ChatGroup> _groups = [];
-  Map<int, List<ChatMessage>> _groupMessages = {};
-  Map<int, List<ChatGroupMember>> _groupMembers = {};
+  final Map<int, List<ChatMessage>> _groupMessages = {};
+  final Map<int, List<ChatGroupMember>> _groupMembers = {};
   bool _isLoading = false;
   String? _error;
   int? _currentGroupId; 
@@ -21,7 +21,7 @@ class ChatProvider with ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get error => _error;
   bool get isConnected => _socketService.isConnected;
-  IO.Socket? get socket => _socketService.socket; 
+  io.Socket? get socket => _socketService.socket; 
 
   List<ChatMessage> getGroupMessages(int groupId) {
     return _groupMessages[groupId] ?? [];
@@ -33,28 +33,29 @@ class ChatProvider with ChangeNotifier {
 
   Future<void> initialize() async {
     try {
-      print('ChatProvider: Initializing...');
+      debugPrint('ChatProvider: Initializing...');
       
       _socketService.onConnectCallback = () {
-        print('ChatProvider: Socket connected/reconnected');
+        debugPrint('ChatProvider: Socket connected/reconnected');
         if (_currentGroupId != null) {
-          print('ChatProvider: Auto-rejoining group $_currentGroupId');
+          debugPrint('ChatProvider: Auto-rejoining group $_currentGroupId');
           joinGroup(_currentGroupId!);
         }
       };
       
       await _socketService.connect();
-      print('ChatProvider: Registering new_message listener');
+      debugPrint('ChatProvider: Registering new_message listener');
       _socketService.onNewMessage(_handleNewMessage);
       await loadGroups();
-      print('ChatProvider: Initialization complete');
+      debugPrint('ChatProvider: Initialization complete');
     } catch (e) {
-      print('ChatProvider: Initialization error: $e');
+      debugPrint('ChatProvider: Initialization error: $e');
       _error = e.toString();
       notifyListeners();
     }
   }
 
+  @override
   void dispose() {
     _socketService.offNewMessage();
     _socketService.disconnect();
@@ -128,11 +129,11 @@ class ChatProvider with ChangeNotifier {
 
   Future<void> joinGroup(int groupId) async {
     try {
-      print('ChatProvider: Joining group $groupId');
+      debugPrint('ChatProvider: Joining group $groupId');
       _currentGroupId = groupId;
       
       if (!_socketService.isConnected) {
-        print('ChatProvider: Socket not connected, connecting...');
+        debugPrint('ChatProvider: Socket not connected, connecting...');
         await _socketService.connect();
         await Future.delayed(const Duration(milliseconds: 500));
       }
@@ -143,9 +144,9 @@ class ChatProvider with ChangeNotifier {
       await loadGroupMessages(groupId);
       await loadGroupMembers(groupId);
       
-      print('ChatProvider: Joined group $groupId successfully');
+      debugPrint('ChatProvider: Joined group $groupId successfully');
     } catch (e) {
-      print('ChatProvider: Error joining group: $e');
+      debugPrint('ChatProvider: Error joining group: $e');
       _error = e.toString();
       notifyListeners();
     }
@@ -165,17 +166,17 @@ class ChatProvider with ChangeNotifier {
 
   Future<void> sendMessage(int groupId, String content) async {
     try {
-      print('ChatProvider: Encrypting message for group $groupId');
+      debugPrint('ChatProvider: Encrypting message for group $groupId');
       final encryptedContent = await _encryptionService.encryptMessage(
         content,
         groupId,
       );
       
-      print('ChatProvider: Sending encrypted message via Socket.IO');
+      debugPrint('ChatProvider: Sending encrypted message via Socket.IO');
       await _socketService.sendMessage(groupId, encryptedContent);
-      print('ChatProvider: Message sent successfully');
+      debugPrint('ChatProvider: Message sent successfully');
     } catch (e) {
-      print('ChatProvider: Error sending message: $e');
+      debugPrint('ChatProvider: Error sending message: $e');
       _error = e.toString();
       notifyListeners();
     }
@@ -183,10 +184,10 @@ class ChatProvider with ChangeNotifier {
 
   void _handleNewMessage(dynamic data) async {
     try {
-      print('ChatProvider: Received new message: $data');
+      debugPrint('ChatProvider: Received new message: $data');
       final message = ChatMessage.fromJson(data);
       
-      print('ChatProvider: Decrypting message for group ${message.groupId}');
+      debugPrint('ChatProvider: Decrypting message for group ${message.groupId}');
       message.decryptedContent = await _encryptionService.decryptMessage(
         message.encryptedContent,
         message.groupId,
@@ -197,10 +198,10 @@ class ChatProvider with ChangeNotifier {
       }
       
       _groupMessages[message.groupId]!.add(message);
-      print('ChatProvider: Message added to group ${message.groupId}, total messages: ${_groupMessages[message.groupId]!.length}');
+      debugPrint('ChatProvider: Message added to group ${message.groupId}, total messages: ${_groupMessages[message.groupId]!.length}');
       notifyListeners();
     } catch (e) {
-      print('ChatProvider: Error handling new message: $e');
+      debugPrint('ChatProvider: Error handling new message: $e');
     }
   }
 

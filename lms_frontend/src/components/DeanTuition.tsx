@@ -113,9 +113,9 @@ const DeanTuition: React.FC = () => {
     const getStatusBadge = (status: string) => {
         switch (status) {
             case 'COMPLETED':
-                return <span className="px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800 flex items-center gap-1"><CheckCircle size={14} /> Hoàn thành</span>;
+                return <span className="px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800 flex items-center gap-1"><CheckCircle size={14} /> Hoàn thành</span>;
             case 'PARTIAL':
-                return <span className="px-3 py-1 rounded-full text-sm font-medium bg-orange-100 text-orange-800 flex items-center gap-1"><Clock size={14} /> Một phần</span>;
+                return <span className="px-3 py-1 rounded-full text-sm font-medium bg-blue-50 text-blue-700 border border-blue-100 flex items-center gap-1"><Clock size={14} /> Một phần</span>;
             default:
                 return <span className="px-3 py-1 rounded-full text-sm font-medium bg-red-100 text-red-800 flex items-center gap-1"><AlertCircle size={14} /> Chưa đóng</span>;
         }
@@ -239,7 +239,7 @@ const DeanTuition: React.FC = () => {
                                                         </div>
                                                         <div>
                                                             <p className="text-xs text-gray-500 uppercase">Đã đóng</p>
-                                                            <p className="font-bold text-lg text-green-600">{formatCurrency(item.paid_amount)}</p>
+                                                            <p className="font-bold text-lg text-blue-600">{formatCurrency(item.paid_amount)}</p>
                                                         </div>
                                                         <div>
                                                             <p className="text-xs text-gray-500 uppercase">Còn nợ</p>

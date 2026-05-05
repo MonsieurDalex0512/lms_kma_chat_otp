@@ -54,46 +54,46 @@ const Login: React.FC = () => {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 to-blue-100 p-4">
-            <div className="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border border-white/50 backdrop-blur-sm">
-                <div className="text-center mb-8">
-                    <div className="h-14 w-14 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-2xl mx-auto flex items-center justify-center mb-4 shadow-lg shadow-blue-500/30 transform rotate-3">
-                        <span className="text-white font-bold text-xl">LMS</span>
+        <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4 py-8">
+            <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-8 shadow-[0_12px_40px_rgba(15,23,42,0.08)]">
+                <div className="mb-8 text-center">
+                    <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm">
+                        <span className="text-sm font-bold tracking-wide">LMS</span>
                     </div>
-                    <h2 className="text-2xl font-bold text-gray-900">Đăng Nhập Hệ Thống</h2>
-                    <p className="text-gray-500 text-sm mt-2">Vui lòng nhập thông tin để truy cập</p>
+                    <h2 className="text-2xl font-semibold tracking-tight text-gray-900">Đăng Nhập Hệ Thống</h2>
+                    <p className="mt-2 text-sm text-gray-500">Vui lòng nhập thông tin để truy cập</p>
                 </div>
 
                 {error && (
-                    <div className="bg-red-50 border border-red-100 text-red-600 p-3 rounded-xl mb-6 text-sm flex items-center gap-2 animate-pulse">
-                        <span className="text-lg">⚠️</span> {error}
+                    <div className="mb-6 rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-600">
+                        {error}
                     </div>
                 )}
 
                 <form onSubmit={handleSubmit} className="space-y-5">
                     <div>
-                        <label className="block text-gray-700 text-sm font-semibold mb-2 ml-1">Tên đăng nhập</label>
+                        <label className="mb-2 block text-sm font-medium text-gray-700">Tên đăng nhập</label>
                         <div className="relative group">
-                            <Mail className="absolute left-3 top-3 h-5 w-5 text-gray-400 group-focus-within:text-blue-500 transition-colors" />
+                            <Mail className="absolute left-3 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-gray-400 group-focus-within:text-blue-500 transition-colors" />
                             <input
                                 type="text"
                                 value={username}
                                 onChange={(e) => setUsername(e.target.value)}
-                                className="pl-10 w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all bg-gray-50 focus:bg-white placeholder-gray-400"
+                                className="h-11 w-full rounded-xl border border-gray-200 bg-white pl-10 pr-3 text-sm text-gray-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                                 placeholder="Nhập tên đăng nhập"
                                 required
                             />
                         </div>
                     </div>
                     <div>
-                        <label className="block text-gray-700 text-sm font-semibold mb-2 ml-1">Mật khẩu</label>
+                        <label className="mb-2 block text-sm font-medium text-gray-700">Mật khẩu</label>
                         <div className="relative group">
-                            <Lock className="absolute left-3 top-3 h-5 w-5 text-gray-400 group-focus-within:text-blue-500 transition-colors" />
+                            <Lock className="absolute left-3 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-gray-400 group-focus-within:text-blue-500 transition-colors" />
                             <input
                                 type="password"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
-                                className="pl-10 w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all bg-gray-50 focus:bg-white placeholder-gray-400"
+                                className="h-11 w-full rounded-xl border border-gray-200 bg-white pl-10 pr-3 text-sm text-gray-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                                 placeholder="Nhập mật khẩu"
                                 required
                             />
@@ -102,7 +102,7 @@ const Login: React.FC = () => {
                     <button
                         type="submit"
                         disabled={isLoading}
-                        className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-3 rounded-xl hover:shadow-lg hover:shadow-blue-500/30 transition-all duration-200 font-semibold text-sm active:scale-[0.98] mt-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="mt-1 h-11 w-full rounded-xl bg-blue-600 text-sm font-semibold text-white transition-all duration-200 hover:bg-blue-700 hover:shadow-md active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
                     >
                         {isLoading ? 'Đang xử lý...' : 'Đăng Nhập'}
                     </button>

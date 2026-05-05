@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'gpa_calculator_screen.dart';
+import '../../design_system/lms_tokens.dart';
 
 class OtherFeaturesScreen extends StatelessWidget {
   const OtherFeaturesScreen({super.key});
@@ -19,7 +20,7 @@ class OtherFeaturesScreen extends StatelessWidget {
             title: 'Tính điểm GPA',
             description: 'Tính toán GPA cần đạt để đạt mục tiêu',
             icon: Icons.calculate,
-            color: Colors.blue,
+            color: LMSColors.primary,
             onTap: () {
               Navigator.push(
                 context,
@@ -43,9 +44,12 @@ class OtherFeaturesScreen extends StatelessWidget {
     required VoidCallback onTap,
   }) {
     return Card(
-      elevation: 2,
+      elevation: 0,
       margin: const EdgeInsets.only(bottom: 16),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: const BorderSide(color: LMSColors.border),
+      ),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(12),
@@ -56,7 +60,7 @@ class OtherFeaturesScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.1),
+                  color: color.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(icon, color: color, size: 32),

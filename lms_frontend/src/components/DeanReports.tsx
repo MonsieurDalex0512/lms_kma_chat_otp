@@ -94,7 +94,7 @@ const DeanReports: React.FC = () => {
         const styles = {
             pending: 'bg-yellow-100 text-yellow-700 border-yellow-300',
             processing: 'bg-blue-100 text-blue-700 border-blue-300',
-            resolved: 'bg-green-100 text-green-700 border-green-300',
+            resolved: 'bg-blue-100 text-blue-700 border-blue-300',
             rejected: 'bg-red-100 text-red-700 border-red-300'
         };
 
@@ -114,10 +114,10 @@ const DeanReports: React.FC = () => {
 
     const getTypeLabel = (type: string) => {
         const types = {
-            academic: '📚 Học tập',
-            administrative: '📋 Hành chính',
-            technical: '💻 Kỹ thuật',
-            other: '📌 Khác'
+            academic: 'Học tập',
+            administrative: 'Hành chính',
+            technical: 'Kỹ thuật',
+            other: 'Khác'
         };
         return types[type as keyof typeof types] || type;
     };
@@ -160,12 +160,12 @@ const DeanReports: React.FC = () => {
                             </div>
                         </div>
                     </div>
-                    <div className="bg-green-50 p-4 rounded-xl border border-green-200">
+                    <div className="bg-blue-50 p-4 rounded-xl border border-blue-200">
                         <div className="flex items-center gap-3">
-                            <CheckCircle className="h-8 w-8 text-green-600" />
+                            <CheckCircle className="h-8 w-8 text-blue-600" />
                             <div>
-                                <div className="text-2xl font-bold text-green-700">{stats.resolved}</div>
-                                <div className="text-xs text-green-600">Đã giải quyết</div>
+                                <div className="text-2xl font-bold text-blue-700">{stats.resolved}</div>
+                                <div className="text-xs text-blue-600">Đã giải quyết</div>
                             </div>
                         </div>
                     </div>

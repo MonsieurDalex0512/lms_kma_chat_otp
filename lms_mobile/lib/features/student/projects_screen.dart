@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'student_provider.dart';
+import '../../design_system/lms_tokens.dart';
 
 class ProjectsScreen extends StatefulWidget {
   const ProjectsScreen({super.key});
@@ -13,7 +14,10 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() => context.read<StudentProvider>().fetchProjects());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      context.read<StudentProvider>().fetchProjects();
+    });
   }
 
   @override
@@ -23,7 +27,6 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Đồ Án'),
-        backgroundColor: Colors.indigo,
       ),
       body: provider.isLoading
           ? const Center(child: CircularProgressIndicator())
@@ -44,8 +47,12 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
                   itemBuilder: (context, index) {
                     final project = provider.projects[index];
                     return Card(
-                      elevation: 2,
+                      elevation: 0,
                       margin: const EdgeInsets.only(bottom: 16),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        side: const BorderSide(color: LMSColors.border),
+                      ),
                       child: Padding(
                         padding: const EdgeInsets.all(16),
                         child: Column(
@@ -56,10 +63,10 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
                                 Container(
                                   padding: EdgeInsets.all(12),
                                   decoration: BoxDecoration(
-                                    color: Colors.indigo.shade50,
+                                    color: const Color(0xFFEFF6FF),
                                     borderRadius: BorderRadius.circular(12),
                                   ),
-                                  child: Icon(Icons.assignment, color: Colors.indigo, size: 28),
+                                  child: const Icon(Icons.assignment, color: LMSColors.primary, size: 28),
                                 ),
                                 SizedBox(width: 12),
                                 Expanded(
@@ -121,9 +128,9 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.withOpacity(0.3)),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

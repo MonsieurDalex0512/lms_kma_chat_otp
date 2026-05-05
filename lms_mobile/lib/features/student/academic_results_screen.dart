@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'student_provider.dart';
 import 'package:fl_chart/fl_chart.dart';
+import '../../design_system/lms_tokens.dart';
 
 class AcademicResultsScreen extends StatefulWidget {
   const AcademicResultsScreen({super.key});
@@ -105,12 +106,9 @@ class _AcademicResultsScreenState extends State<AcademicResultsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey.shade50,
       appBar: AppBar(
         title: const Text('Kết quả học tập'),
         elevation: 0,
-        backgroundColor: Colors.blue.shade700,
-        foregroundColor: Colors.white,
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
@@ -162,23 +160,11 @@ class _AcademicResultsScreenState extends State<AcademicResultsScreen> {
       return const SizedBox.shrink();
     }
     
-    final cpa = (_summary?['cumulative_cpa']) ?? 0.0;
-    
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: _getCPAGradientColors(cpa),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: _getGPAColor(cpa).withOpacity(0.3),
-            blurRadius: 15,
-            offset: const Offset(0, 8),
-          ),
-        ],
+        color: LMSColors.primary,
+        borderRadius: BorderRadius.circular(16),
       ),
       child: SafeArea(
         bottom: false,
@@ -192,7 +178,7 @@ class _AcademicResultsScreenState extends State<AcademicResultsScreen> {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.2),
+                      color: Colors.white.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Icon(Icons.emoji_events, color: Colors.white, size: 32),
@@ -256,11 +242,11 @@ class _AcademicResultsScreenState extends State<AcademicResultsScreen> {
   Widget _buildSummaryStat(IconData icon, String label, String value, Color textColor) {
     return Column(
       children: [
-        Icon(icon, color: textColor.withOpacity(0.9), size: 24),
+        Icon(icon, color: textColor.withValues(alpha: 0.9), size: 24),
         const SizedBox(height: 8),
         Text(
           label,
-          style: TextStyle(color: textColor.withOpacity(0.8), fontSize: 12),
+          style: TextStyle(color: textColor.withValues(alpha: 0.8), fontSize: 12),
         ),
         const SizedBox(height: 4),
         Text(
@@ -277,8 +263,11 @@ class _AcademicResultsScreenState extends State<AcademicResultsScreen> {
 
   Widget _buildFilterSection() {
     return Card(
-      elevation: 2,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: const BorderSide(color: LMSColors.border),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -455,7 +444,7 @@ class _AcademicResultsScreenState extends State<AcademicResultsScreen> {
               ],
             ],
           );
-        }).toList(),
+        }),
       ],
     );
   }
@@ -477,19 +466,8 @@ class _AcademicResultsScreenState extends State<AcademicResultsScreen> {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: _getGPAGradientColors(gpa),
-                ),
+                color: LMSColors.primary,
                 borderRadius: BorderRadius.circular(16),
-                boxShadow: [
-                  BoxShadow(
-                    color: _getGPAColor(gpa).withOpacity(0.3),
-                    blurRadius: 12,
-                    offset: const Offset(0, 6),
-                  ),
-                ],
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -504,7 +482,7 @@ class _AcademicResultsScreenState extends State<AcademicResultsScreen> {
                             Text(
                               'GPA',
                               style: TextStyle(
-                                color: Colors.white.withOpacity(0.9),
+                                color: Colors.white.withValues(alpha: 0.9),
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -525,7 +503,7 @@ class _AcademicResultsScreenState extends State<AcademicResultsScreen> {
                       Container(
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.25),
+                          color: Colors.white.withValues(alpha: 0.25),
                           shape: BoxShape.circle,
                         ),
                         child: const Icon(Icons.emoji_events, color: Colors.white, size: 32),
@@ -581,7 +559,7 @@ class _AcademicResultsScreenState extends State<AcademicResultsScreen> {
             const SizedBox(height: 12),
             
             // Course Cards
-            ...courses.map((course) => _buildCourseCard(course)).toList(),
+            ...courses.map((course) => _buildCourseCard(course)),
           ],
         ),
       ),
@@ -592,10 +570,10 @@ class _AcademicResultsScreenState extends State<AcademicResultsScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.25),
+        color: Colors.white.withValues(alpha: 0.25),
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
-          color: Colors.white.withOpacity(0.3),
+          color: Colors.white.withValues(alpha: 0.3),
           width: 1,
         ),
       ),
@@ -622,8 +600,11 @@ class _AcademicResultsScreenState extends State<AcademicResultsScreen> {
 
   Widget _buildChartSection() {
     return Card(
-      elevation: 2,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: const BorderSide(color: LMSColors.border),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -631,7 +612,7 @@ class _AcademicResultsScreenState extends State<AcademicResultsScreen> {
           children: [
             Row(
               children: [
-                Icon(Icons.show_chart, color: Colors.blue.shade700, size: 20),
+                const Icon(Icons.show_chart, color: LMSColors.primary, size: 20),
                 const SizedBox(width: 8),
                 const Text(
                   'Biểu đồ GPA theo học kỳ',
@@ -678,8 +659,8 @@ class _AcademicResultsScreenState extends State<AcademicResultsScreen> {
               boxShadow: [
                 BoxShadow(
                   color: isSelected
-                      ? Colors.blue.withOpacity(0.2)
-                      : Colors.black.withOpacity(0.05),
+                      ? Colors.blue.withValues(alpha: 0.2)
+                      : Colors.black.withValues(alpha: 0.05),
                   blurRadius: isSelected ? 10 : 5,
                   offset: const Offset(0, 4),
                 ),
@@ -694,19 +675,8 @@ class _AcademicResultsScreenState extends State<AcademicResultsScreen> {
                     width: 70,
                     height: 70,
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: _getGPAGradientColors(gpa),
-                      ),
+                      color: _getGPAColor(gpa),
                       borderRadius: BorderRadius.circular(14),
-                      boxShadow: [
-                        BoxShadow(
-                          color: _getGPAColor(gpa).withOpacity(0.4),
-                          blurRadius: 10,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
                     ),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -722,7 +692,7 @@ class _AcademicResultsScreenState extends State<AcademicResultsScreen> {
                         Text(
                           'GPA',
                           style: TextStyle(
-                            color: Colors.white.withOpacity(0.9),
+                            color: Colors.white.withValues(alpha: 0.9),
                             fontSize: 10,
                             fontWeight: FontWeight.w500,
                           ),
@@ -785,7 +755,7 @@ class _AcademicResultsScreenState extends State<AcademicResultsScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(6),
       ),
       child: Row(
@@ -876,7 +846,7 @@ class _AcademicResultsScreenState extends State<AcademicResultsScreen> {
             dotData: FlDotData(show: true),
             belowBarData: BarAreaData(
               show: true, 
-              color: Colors.blue.withOpacity(0.1)
+              color: Colors.blue.withValues(alpha: 0.1)
             ),
           ),
         ],
@@ -889,87 +859,6 @@ class _AcademicResultsScreenState extends State<AcademicResultsScreen> {
     if (gpa >= 3.2) return Colors.green;
     if (gpa >= 2.5) return Colors.blue;
     return Colors.orange;
-  }
-
-  List<Color> _getGPAGradientColors(double? gpa) {
-    if (gpa == null) {
-      return [Colors.grey.shade600, Colors.grey.shade400];
-    }
-    if (gpa >= 3.5) {
-      // Xuất sắc - Gradient xanh lá đẹp
-      return [
-        const Color(0xFF10B981), // Emerald 500
-        const Color(0xFF34D399), // Emerald 400
-        const Color(0xFF6EE7B7), // Emerald 300
-      ];
-    }
-    if (gpa >= 3.2) {
-      // Giỏi - Gradient xanh dương
-      return [
-        const Color(0xFF3B82F6), // Blue 500
-        const Color(0xFF60A5FA), // Blue 400
-        const Color(0xFF93C5FD), // Blue 300
-      ];
-    }
-    if (gpa >= 2.5) {
-      // Khá - Gradient xanh nhạt
-      return [
-        const Color(0xFF06B6D4), // Cyan 500
-        const Color(0xFF22D3EE), // Cyan 400
-      ];
-    }
-    if (gpa >= 2.0) {
-      // Trung bình - Gradient cam
-      return [
-        const Color(0xFFF59E0B), // Amber 500
-        const Color(0xFFFBBF24), // Amber 400
-      ];
-    }
-    // Yếu - Gradient đỏ
-    return [
-      const Color(0xFFEF4444), // Red 500
-      const Color(0xFFF87171), // Red 400
-    ];
-  }
-
-  List<Color> _getCPAGradientColors(double? cpa) {
-    if (cpa == null) {
-      return [
-        const Color(0xFF6366F1), // Indigo 500
-        const Color(0xFF818CF8), // Indigo 400
-        const Color(0xFFA5B4FC), // Indigo 300
-      ];
-    }
-    if (cpa >= 3.5) {
-      return [
-        const Color(0xFF059669), // Emerald 600
-        const Color(0xFF10B981), // Emerald 500
-        const Color(0xFF34D399), // Emerald 400
-      ];
-    }
-    if (cpa >= 3.2) {
-      return [
-        const Color(0xFF2563EB), // Blue 600
-        const Color(0xFF3B82F6), // Blue 500
-        const Color(0xFF60A5FA), // Blue 400
-      ];
-    }
-    if (cpa >= 2.5) {
-      return [
-        const Color(0xFF0891B2), // Cyan 600
-        const Color(0xFF06B6D4), // Cyan 500
-      ];
-    }
-    if (cpa >= 2.0) {
-      return [
-        const Color(0xFFD97706), // Amber 600
-        const Color(0xFFF59E0B), // Amber 500
-      ];
-    }
-    return [
-      const Color(0xFFDC2626), // Red 600
-      const Color(0xFFEF4444), // Red 500
-    ];
   }
 
   Widget _buildCourseCard(Map<String, dynamic> course) {
@@ -1039,22 +928,8 @@ class _AcademicResultsScreenState extends State<AcademicResultsScreen> {
                     margin: const EdgeInsets.only(left: 12),
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          _getScoreColor(score10),
-                          _getScoreColor(score10).withOpacity(0.8),
-                        ],
-                      ),
+                      color: _getScoreColor(score10),
                       borderRadius: BorderRadius.circular(10),
-                      boxShadow: [
-                        BoxShadow(
-                          color: _getScoreColor(score10).withOpacity(0.2),
-                          blurRadius: 6,
-                          offset: const Offset(0, 3),
-                        ),
-                      ],
                     ),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
@@ -1072,7 +947,7 @@ class _AcademicResultsScreenState extends State<AcademicResultsScreen> {
                           Text(
                             '(${score4.toStringAsFixed(1)})',
                             style: TextStyle(
-                              color: Colors.white.withOpacity(0.9),
+                              color: Colors.white.withValues(alpha: 0.9),
                               fontSize: 11,
                             ),
                           ),
@@ -1091,7 +966,7 @@ class _AcademicResultsScreenState extends State<AcademicResultsScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(

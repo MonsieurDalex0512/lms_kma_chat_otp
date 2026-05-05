@@ -45,6 +45,8 @@ Make sure you have installed:
 ```bash
 cd lms_backend
 
+python -m venv .venv
+
 # Activate virtual environment (Windows PowerShell)
 .venv\Scripts\Activate.ps1
 
@@ -54,10 +56,14 @@ uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 # Or alternative
 python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
+
+### 2. Frontend 
 cd lms_frontend
 npm install
 npm run dev
 
+
+### 3. Mobile
 cd lms_mobile
 
 # Launch emulator

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
 import 'student_provider.dart';
+import '../../design_system/lms_tokens.dart';
 
 class ReportsScreen extends StatefulWidget {
   const ReportsScreen({super.key});
@@ -14,7 +15,10 @@ class _ReportsScreenState extends State<ReportsScreen> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() => context.read<StudentProvider>().fetchMyReports());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      context.read<StudentProvider>().fetchMyReports();
+    });
   }
 
   @override
@@ -24,16 +28,15 @@ class _ReportsScreenState extends State<ReportsScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Yêu cầu của tôi'),
-        backgroundColor: Colors.indigo,
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () async {
           await context.push('/create-report');
           provider.fetchMyReports();
         },
-        icon: Icon(Icons.add),
-        label: Text('Tạo yêu cầu'),
-        backgroundColor: Colors.indigo,
+        icon: const Icon(Icons.add),
+        label: const Text('Tạo yêu cầu'),
+        backgroundColor: LMSColors.primary,
       ),
       body: provider.isLoading
           ? const Center(child: CircularProgressIndicator())
@@ -57,6 +60,11 @@ class _ReportsScreenState extends State<ReportsScreen> {
                     final report = provider.reports[index];
                     return Card(
                       margin: const EdgeInsets.only(bottom: 12),
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        side: const BorderSide(color: LMSColors.border),
+                      ),
                       child: ListTile(
                         leading: _getStatusIcon(report['status']),
                         title: Text(report['title'], style: TextStyle(fontWeight: FontWeight.bold)),
@@ -107,9 +115,9 @@ class _ReportsScreenState extends State<ReportsScreen> {
     }
     
     return Container(
-      padding: EdgeInsets.all(8),
+      padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Icon(icon, color: color),
@@ -143,11 +151,11 @@ class _ReportsScreenState extends State<ReportsScreen> {
     }
     
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.2),
+        color: color.withValues(alpha: 0.2),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withOpacity(0.5)),
+        border: Border.all(color: color.withValues(alpha: 0.5)),
       ),
       child: Text(text, style: TextStyle(color: color, fontSize: 11, fontWeight: FontWeight.bold)),
     );

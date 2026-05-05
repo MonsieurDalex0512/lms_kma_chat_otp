@@ -3,7 +3,8 @@ import 'package:provider/provider.dart';
 import 'student_provider.dart';
 
 class StudentClassesScreen extends StatefulWidget {
-  const StudentClassesScreen({super.key});
+  const StudentClassesScreen({super.key, this.embedded = false});
+  final bool embedded;
 
   @override
   State<StudentClassesScreen> createState() => _StudentClassesScreenState();
@@ -17,7 +18,10 @@ class _StudentClassesScreenState extends State<StudentClassesScreen> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() => context.read<StudentProvider>().fetchClasses());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      context.read<StudentProvider>().fetchClasses();
+    });
   }
 
   List<String> _getAvailableYears() {
@@ -81,13 +85,8 @@ class _StudentClassesScreenState extends State<StudentClassesScreen> {
   @override
   Widget build(BuildContext context) {
     final studentProvider = context.watch<StudentProvider>();
-    
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Lớp Sinh Viên'),
-        elevation: 0,
-      ),
-      body: studentProvider.isLoading
+
+    final body = studentProvider.isLoading
           ? const Center(child: CircularProgressIndicator())
           : studentProvider.classes.isEmpty
               ? Center(
@@ -114,7 +113,7 @@ class _StudentClassesScreenState extends State<StudentClassesScreen> {
                           color: Colors.white,
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.grey.withOpacity(0.1),
+                              color: Colors.grey.withValues(alpha: 0.1),
                               spreadRadius: 1,
                               blurRadius: 4,
                               offset: Offset(0, 2),
@@ -205,7 +204,18 @@ class _StudentClassesScreenState extends State<StudentClassesScreen> {
                       ),
                     ],
                   ),
-                ),
+                );
+
+    if (widget.embedded) {
+      return body;
+    }
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Lớp Sinh Viên'),
+        elevation: 0,
+      ),
+      body: body,
     );
   }
 
@@ -436,7 +446,7 @@ class _StudentClassesScreenState extends State<StudentClassesScreen> {
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 6, horizontal: 8),
         decoration: BoxDecoration(
-          color: color.withOpacity(0.1),
+          color: color.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(6),
         ),
         child: Row(

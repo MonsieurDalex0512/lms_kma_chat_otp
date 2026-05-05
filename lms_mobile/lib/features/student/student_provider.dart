@@ -27,7 +27,7 @@ class StudentProvider with ChangeNotifier {
       _classes = response.data;
     } catch (e) {
       _error = 'Failed to load classes';
-      print('Error fetching classes: $e');
+      debugPrint('Error fetching classes: $e');
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -44,7 +44,7 @@ class StudentProvider with ChangeNotifier {
       _grades = response.data;
     } catch (e) {
       _error = 'Failed to load grades';
-      print('Error fetching grades: $e');
+      debugPrint('Error fetching grades: $e');
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -61,7 +61,7 @@ class StudentProvider with ChangeNotifier {
       _academicResults = response.data;
     } catch (e) {
       _error = 'Failed to load academic results';
-      print('Error fetching academic results: $e');
+      debugPrint('Error fetching academic results: $e');
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -73,7 +73,7 @@ class StudentProvider with ChangeNotifier {
       final response = await _apiClient.client.get('/students/my-results/$semesterCode');
       return response.data;
     } catch (e) {
-      print('Error fetching semester detail: $e');
+      debugPrint('Error fetching semester detail: $e');
       return null;
     }
   }
@@ -91,7 +91,7 @@ class StudentProvider with ChangeNotifier {
       _timetable = response.data;
     } catch (e) {
       _error = 'Failed to load timetable';
-      print('Error fetching timetable: $e');
+      debugPrint('Error fetching timetable: $e');
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -103,7 +103,7 @@ class StudentProvider with ChangeNotifier {
       final response = await _apiClient.client.get('/students/academic-summary');
       return response.data;
     } catch (e) {
-      print('Error fetching academic summary: $e');
+      debugPrint('Error fetching academic summary: $e');
       return null;
     }
   }
@@ -121,7 +121,7 @@ class StudentProvider with ChangeNotifier {
       _projects = response.data;
     } catch (e) {
       _error = 'Failed to load projects';
-      print('Error fetching projects: $e');
+      debugPrint('Error fetching projects: $e');
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -141,7 +141,7 @@ class StudentProvider with ChangeNotifier {
       _reports = response.data;
     } catch (e) {
       _error = 'Failed to load reports';
-      print('Error fetching reports: $e');
+      debugPrint('Error fetching reports: $e');
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -166,7 +166,7 @@ class StudentProvider with ChangeNotifier {
       final response = await _apiClient.client.get('/reports/$reportId');
       return response.data;
     } catch (e) {
-      print('Error fetching report detail: $e');
+      debugPrint('Error fetching report detail: $e');
       return null;
     }
   }
